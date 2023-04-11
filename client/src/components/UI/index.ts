@@ -9,16 +9,6 @@ const rotate360 = keyframes`
     transform: rotate(360deg);
   }
 `;
-
-interface TitleProps {
-  isHeader?: boolean;
-  isQuestionnarie?: boolean;
-  isCreateEvent?: boolean;
-  isIndent?: boolean;
-  isScroll?: boolean;
-  isQuestionnaire?: boolean;
-}
-
 export interface InputProps {
   error?: boolean;
   width?: string;

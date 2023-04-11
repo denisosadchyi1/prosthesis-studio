@@ -1,9 +1,7 @@
 import React from "react";
-import { useHistory } from "react-router-dom";
 import {
   AboutWrapper,
   AboutInfoWrapper,
-  AboutLinkWrapper,
   AboutLinkItem,
 } from "./styled";
 

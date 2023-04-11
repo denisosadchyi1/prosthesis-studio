@@ -11,7 +11,6 @@ import { useAuth } from "hooks/auth.hook";
 
 import "react-colorful/dist/index.css";
 import { Container } from "./styled";
-import { Portal } from "components/Portal/Portal";
 
 interface IUserData {
   token?: string;
@@ -24,8 +23,6 @@ function App() {
   const isAuthenticated =
     userData && userData.userId && userData.token ? true : false;
   const routes = useRoutes(isAuthenticated);
-  // const test = document.querySelector('lil-gui allow-touch-styles root autoPlace closed');
-  // console.log(test, "test");
   return (
     <AuthContext.Provider
       value={{
@@ -41,14 +38,10 @@ function App() {
       <Layout id="app-root">
         <Container>{routes}</Container>
         <ToastNotification />
-        {/* <Portal children={<HamburgerMenu />} /> */}
       </Layout>
     </AuthContext.Provider>
   );
 }
 
 export default App;
-function useHistory() {
-  throw new Error("Function not implemented.");
-}
 

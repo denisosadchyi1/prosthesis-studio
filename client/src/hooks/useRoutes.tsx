@@ -9,6 +9,7 @@ import { Profile } from "pages/Profile";
 import { About } from "pages/About";
 import { Login } from "pages/Login";
 import CreateTeapotPage from "pages/CreateTeapotPage";
+import { Contacts } from "pages/Contacts";
 
 export const useRoutes = (isAuth) => {
   return (
@@ -36,8 +37,9 @@ export const useRoutes = (isAuth) => {
           <Route path="/about">
             <About />
           </Route>
-          {/* <Redirect to="/create" /> */}
-          {/* <Redirect to="/profile" /> */}
+          <Route path="/contacts">
+            <Contacts />
+          </Route>
         </Switch>
       ) : (
         <Switch>

@@ -3,7 +3,7 @@ import colors from "static/colors";
 
 export const AboutWrapper = styled.div`
   width: 1000px;
-  margin: 100px auto;
+  margin: 200px auto;
 
   &:hover {
     transition: box-shadow 0.8s ease-in-out;
@@ -30,3 +30,15 @@ export const AboutLinkItem = styled.a`
   margin: 3px 0;
   text-decoration: underline;
 `; 
+
+export const AboutInfoItem = styled.div`
+  font-family: Gill Sans Extrabold, sans-serif;
+  margin: 10px 0;
+  font-weight: 500;
+  font-size: 28px;
+  display: flex;
+  a {
+    font-size: 22px;
+    margin-left: 20px;
+  }
+`;

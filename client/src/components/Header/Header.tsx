@@ -1,6 +1,5 @@
 import React, { useContext } from "react";
 import { NavLink, useHistory } from "react-router-dom";
-import { toast } from "react-toastify";
 
 import { AuthContext } from "context/AuthContext";
 

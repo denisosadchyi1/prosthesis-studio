@@ -1,15 +1,11 @@
 import React from "react";
-import { NavLink, useHistory } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { slide as Menu } from "react-burger-menu";
 
 import "./burger.css";
 import HamburgerIcon from "assets/icons/hamburgerIcon.png";
 
 export const HamburgerMenu = () => {
-  const history = useHistory();
-  const showSettings = (event) => {
-    event.preventDefault();
-  };
 
   return (
     <div className="testMenu">
@@ -17,7 +13,7 @@ export const HamburgerMenu = () => {
         width="300px"
         style={{ zIndex: "10", position: "absolute" }}
         left
-        customBurgerIcon={<img src={HamburgerIcon} />}
+        customBurgerIcon={<img src={HamburgerIcon} alt="Hamburger Menu" />}
       >
         <NavLink id="home" className="menu-item" to="/teapot" exact>
           3D Teapot
@@ -31,7 +27,7 @@ export const HamburgerMenu = () => {
         <NavLink id="about" className="menu-item" to="/about">
           About
         </NavLink>
-        <NavLink id="contact" className="menu-item" to="/contact">
+        <NavLink id="contact" className="menu-item" to="/contacts">
           Contact
         </NavLink>
       </Menu>

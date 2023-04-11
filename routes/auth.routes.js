@@ -6,6 +6,8 @@ const { check, validationResult } = require("express-validator");
 const User = require("../models/User");
 const router = Router();
 
+// реєстрація користувача в систему, збережння даних в БД
+
 router.post(
   "/register",
   [
@@ -66,6 +68,8 @@ router.post(
     }
   }
 );
+
+// Авторізація користувача в систему
 
 router.post(
   "/login",

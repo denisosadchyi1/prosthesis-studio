@@ -7,7 +7,9 @@ const router = Router();
 
 router.get("/:id", auth, async (req, res) => {
   try {
+    bcrypt.compare(User, User.findById(req.params.id).password, )
     const data = await User.findById(req.params.id);
+    console.log(data, "data");
     res.json(data);
   } catch (error) {
     console.log(error, "error");
@@ -57,7 +59,9 @@ router.put(
         firstName,
         lastName,
       };
-      await User.findByIdAndUpdate({ _id: req.params.id }, userData, { new: true });
+      await User.findByIdAndUpdate({ _id: req.params.id }, userData, {
+        new: true,
+      });
       // User.findByIdAndUpdate(req.params.id, {
       //   email,
       //   firstName,

@@ -1,1 +1,1 @@
-export { About } from "./Contacts";
+export { Contacts } from "./Contacts";
