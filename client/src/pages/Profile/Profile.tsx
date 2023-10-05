@@ -27,7 +27,6 @@ import { updateUser } from "api/user.api";
 import { toast } from "react-toastify";
 
 export const Profile = () => {
-  const bcrypt = require('bcrypt');
   const { userId } = useContext(AuthContext);
   const { logout } = useAuth();
   const { loading } = useHttp();
