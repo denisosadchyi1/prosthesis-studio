@@ -61,7 +61,7 @@ function Shoe() {
   //   useGLTF("shoe-draco.glb");
   // const { nodes: shoeNodes, materials: shoeMaterials } =
   //   useGLTF("shoe-draco.glb");
-  const { nodes, materials } = useGLTF("nike_shoe.glb");
+  // const { nodes, materials } = useGLTF("nike_shoe.glb");
   // const { nodes, materials } = useGLTF("leg_prosthesis.glb");
   console.log(materials, "material");
   // console.log(nodes);
@@ -88,117 +88,7 @@ function Shoe() {
 
   // console.log(nodes, "nodes");
 
-  return (
-    <group
-      ref={ref}
-      dispose={null}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        console.log(e);
-        set(e.object.material.name);
-      }}
-      onPointerOut={(e) => e.intersections.length === 0 && set(null)}
-      onPointerMissed={() => (state.current = null)}
-      onPointerDown={(e) => {
-        e.stopPropagation();
-        console.log(e);
-        state.current = e.object.material.name;
-      }}
-    >
-        <group position={[100, 100, 100]}>
-          <mesh
-            geometry={nodes.Plane044.geometry}
-            material={materials["Main Body Material"]}
-          />
-          <mesh
-            geometry={nodes.Plane044_1.geometry}
-            material={materials["Sole Material"]}
-          />
-          <mesh
-            geometry={nodes.Plane044_2.geometry}
-            material={materials["Main Shoe Inside"]}
-          />
-          <mesh
-            geometry={nodes.Plane044_3.geometry}
-            material={materials["Insole Material"]}
-          />
-          <mesh
-            geometry={nodes.Laces006.geometry}
-            material={materials["Laces Material"]}
-            position={[-0.087, 0.081, -0.001]}
-            rotation={[0, 0, 0.45]}
-          />
-          <mesh
-            geometry={nodes.Nike_Logo_left005.geometry}
-            material={materials["Logo left Material"]}
-            position={[0.213, 0.065, 0.033]}
-            rotation={[0, 0.174, 0]}
-          />
-          <mesh
-            geometry={nodes.Nike_Logo_right005.geometry}
-            material={materials["Logo right Material"]}
-            position={[0.213, 0.065, -0.087]}
-            rotation={[0, 0.044, 0]}
-          />
-          <mesh
-            geometry={nodes.Shoe_Flap010.geometry}
-            material={materials["Flap Material.002"]}
-            position={[0, -0.005, 0]}
-          />
-          <mesh
-            geometry={nodes.Shoe_Flap011.geometry}
-            material={materials["Tag material"]}
-            position={[0, -0.005, 0]}
-          />
-        </group>
-        <group position={[0, 0, -0.136]}>
-          <mesh
-            geometry={nodes.Plane040.geometry}
-            material={materials["Sole Material"]}
-          />
-          <mesh
-            geometry={nodes.Plane040_1.geometry}
-            material={materials["Insole Material right"]}
-          />
-          <mesh
-            geometry={nodes.Plane040_2.geometry}
-            material={materials["Main Body Material"]}
-          />
-          <mesh
-            geometry={nodes.Plane040_3.geometry}
-            material={materials["Main Shoe Inside"]}
-          />
-          <mesh
-            geometry={nodes.Laces005.geometry}
-            material={materials["Laces Material"]}
-            position={[-0.087, 0.081, -0.001]}
-            rotation={[0, 0, 0.45]}
-          />
-          <mesh
-            geometry={nodes.Nike_Logo_left004.geometry}
-            material={materials["Logo left Material"]}
-            position={[0.213, 0.065, 0.033]}
-            rotation={[0, 0.174, 0]}
-          />
-          <mesh
-            geometry={nodes.Nike_Logo_right004.geometry}
-            material={materials["Logo right Material"]}
-            position={[0.213, 0.065, -0.087]}
-            rotation={[0, 0.044, 0]}
-          />
-          <mesh
-            geometry={nodes.Shoe_Flap008.geometry}
-            material={materials["Tag materialright.001"]}
-            position={[0, -0.005, 0]}
-          />
-          <mesh
-            geometry={nodes.Shoe_Flap009.geometry}
-            material={materials["Flap Material.002"]}
-            position={[0, -0.005, 0]}
-          />
-        </group>
-      </group>
-  );
+  return <div>test</div>;
 }
 
 function Picker() {
@@ -217,7 +107,7 @@ function Picker() {
 }
 
 export default function ShoePage() {
-  useGLTF.preload("nike_shoe.glb");
+  // useGLTF.preload("nike_shoe.glb");
   // useGLTF.preload("shoe-draco.glb");
   return (
     <>
