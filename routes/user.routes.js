@@ -1,6 +1,6 @@
 const { Router } = require("express");
 const auth = require("../middleware/auth.middleware");
-const bcrypt = require("bcryptjs");
+const bcrypt = require("bcrypt");
 const { check, validationResult } = require("express-validator");
 const User = require("../models/User");
 const router = Router();

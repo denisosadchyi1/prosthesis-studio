@@ -10,6 +10,9 @@ import { About } from "pages/About";
 import { Login } from "pages/Login";
 import CreateTeapotPage from "pages/CreateTeapotPage";
 import { Contacts } from "pages/Contacts";
+import TestPage from "pages/TestPage/TestPage";
+import ProthesisPage from "pages/ProthesisPage/ProthesisPage";
+import ShoePage from "pages/ShoePage/ShoePage";
 
 export const useRoutes = (isAuth) => {
   return (
@@ -39,6 +42,15 @@ export const useRoutes = (isAuth) => {
           </Route>
           <Route path="/contacts">
             <Contacts />
+          </Route>
+          <Route path="/test">
+            <TestPage />
+          </Route>
+          <Route path="/prothesis">
+            <ProthesisPage />
+          </Route>
+          <Route path="/shoe">
+            <ShoePage />
           </Route>
         </Switch>
       ) : (

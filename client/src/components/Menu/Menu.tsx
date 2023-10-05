@@ -21,6 +21,9 @@ export const HamburgerMenu = () => {
         <NavLink id="home" className="menu-item" to="/sneakers" exact>
           3D Sneakers
         </NavLink>
+        <NavLink id="home" className="menu-item" to="/prothesis" exact>
+          3D Prothesis
+        </NavLink>
         <NavLink id="home" className="menu-item" to="/profile" exact>
           Profile
         </NavLink>
