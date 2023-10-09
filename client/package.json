@@ -13,6 +13,7 @@
     "@types/node": "^18.14.4",
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
+    "antd": "^5.9.4",
     "axios": "^0.27.2",
     "drei": "^2.2.21",
     "materialize-css": "^1.0.0-rc.2",
