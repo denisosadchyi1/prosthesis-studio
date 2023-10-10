@@ -56,10 +56,10 @@ export const useRoutes = (isAuth) => {
       ) : (
         <Switch>
           <Route path="/" exact>
-            <RegisterPage />
-          </Route>
-          <Route path="/login">
             <Login />
+          </Route>
+          <Route path="/auth">
+            <RegisterPage />
           </Route>
           <Redirect to="/" />
         </Switch>
