@@ -9,3 +9,6 @@ export const updateUser = (
     email?: string;
   }
 ) => api().put(`user/${userId}`, userObj);
+
+export const getUserById = (userId: string): Promise<any> =>
+  api().get(`user/${userId}`);

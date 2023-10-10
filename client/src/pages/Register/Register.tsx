@@ -9,7 +9,7 @@ import { useMessage } from "common/hooks/message.hook";
 import { AuthContext } from "common/context/AuthContext";
 import { schemaLogin } from "./validation";
 
-import { auth } from "pages/Login/api/auth.api";
+import { auth } from "./api";
 import AuthInput from "common/components/Input/AuthInput";
 import { AuthButton } from "common/components/SignInBtn/AuthButton";
 
