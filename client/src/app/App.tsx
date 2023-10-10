@@ -1,16 +1,16 @@
 import React from "react";
 
-import { Header } from "components/Header";
-import { HamburgerMenu } from "components/Menu";
-import { Layout } from "components/UI";
-import { ToastNotification } from "components/ToastNotification";
+import { Header } from "common/components/Header";
+import { HamburgerMenu } from "common/components/Menu";
+import { Layout } from "common/components/UI";
+import { ToastNotification } from "common/components/ToastNotification";
 
-import { AuthContext } from "context/AuthContext";
-import { useRoutes } from "hooks/useRoutes";
-import { useAuth } from "hooks/auth.hook";
+import { AuthContext } from "common/context/AuthContext";
+import { useRoutes } from "common/hooks/useRoutes";
+import { useAuth } from "common/hooks/auth.hook";
 
 import "react-colorful/dist/index.css";
-import { Container } from "./styled";
+import { Container } from "../styles/styled";
 
 interface IUserData {
   token?: string;

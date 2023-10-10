@@ -1,5 +1,5 @@
 import axios from "axios";
-import { history } from "containers/history";
+import { history } from "common/containers/history";
 
 // const API_URL = 'http://localhost:5000/api/';
 const API_URL = process.env.REACT_APP_API || "api/";

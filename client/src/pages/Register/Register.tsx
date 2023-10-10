@@ -4,14 +4,14 @@ import { NavLink } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { toast } from "react-toastify";
 
-import { useHttp } from "hooks/http.hook";
-import { useMessage } from "hooks/message.hook";
-import { AuthContext } from "context/AuthContext";
+import { useHttp } from "common/hooks/http.hook";
+import { useMessage } from "common/hooks/message.hook";
+import { AuthContext } from "common/context/AuthContext";
 import { schemaLogin } from "./validation";
 
-import { auth } from "api/auth.api";
-import AuthInput from "components/Input/AuthInput";
-import { AuthButton } from "components/SignInBtn/AuthButton";
+import { auth } from "pages/Login/api/auth.api";
+import AuthInput from "common/components/Input/AuthInput";
+import { AuthButton } from "common/components/SignInBtn/AuthButton";
 
 export const RegisterPage = () => {
   const {

@@ -1,4 +1,4 @@
-import api from "./config";
+import api from "../../../app/api/config";
 
 export const auth = (userObj: {
   firstName?: string;

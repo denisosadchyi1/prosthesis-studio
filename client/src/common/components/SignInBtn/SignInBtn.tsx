@@ -1,7 +1,7 @@
 import React, { FC } from "react";
 import { SignInBtnContainer, SignInBtnWrapper } from "./styles";
 import { SignInBtnProps } from "./model";
-import { Loader } from "components/UI";
+import { Loader } from "common/components/UI";
 
 export const SignInBtn: FC<SignInBtnProps> = ({
   onClick,

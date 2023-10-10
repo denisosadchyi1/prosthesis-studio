@@ -1,6 +1,6 @@
 import React, { FC } from "react";
 
-import ErrorMessage from "components/ErrorMessage";
+import ErrorMessage from "common/components/ErrorMessage";
 
 import type { InputProps } from "./types";
 
