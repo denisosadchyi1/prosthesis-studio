@@ -23,9 +23,9 @@ export const Navbar = () => {
             <NavLink to="/links">Links</NavLink>
           </li>
           <li>
-            <a href="/" onClick={logoutHandler}>
+            <NavLink to="/login" onClick={logoutHandler}>
               Log Out
-            </a>
+            </NavLink>
           </li>
         </ul>
       </div>

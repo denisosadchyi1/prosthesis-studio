@@ -109,7 +109,7 @@ export const RegisterPage = () => {
             label="Confirm password"
             id="confirmPassword"
             name="confirmPassword"
-            type="confirmPassword"
+            type="password"
             errors={errors}
             register={register}
           />
