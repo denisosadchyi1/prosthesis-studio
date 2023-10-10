@@ -58,10 +58,10 @@ export const Login = () => {
         </h2>
       </div>
 
-      <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+      <div className="mt-5 sm:mx-auto sm:w-full sm:max-w-sm">
         <form
           onSubmit={handleSubmit(loginHandler)}
-          className="space-y-6"
+          className="space-y-4"
           method="POST"
         >
           <AuthInput
@@ -83,7 +83,7 @@ export const Login = () => {
           <AuthButton label="Sign In" type="submit" />
         </form>
 
-        <p className="mt-10 text-center text-sm text-gray-400">
+        <p className="mt-5 text-center text-sm text-gray-400">
           Not a member?{" "}
           <NavLink
             to="/auth"

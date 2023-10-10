@@ -29,7 +29,7 @@ export const AuthInput: FC<AuthInputProps> = ({
       >
         {label}
       </label>
-      <div className="mt-2">
+      <div className="mt-1">
         <input
           id={id}
           type={type}
@@ -43,7 +43,7 @@ export const AuthInput: FC<AuthInputProps> = ({
         />
       </div>
       {errors?.[name]?.message && (
-        <p className="mt-2 text-sm text-red-600" id="email-error">
+        <p className="mt-1 text-sm text-red-600" id="email-error">
           {errors[name].message}
         </p>
       )}
