@@ -22,8 +22,7 @@ import {
   UserIconImg,
   LoaderWrapper,
 } from "./styled";
-import { getUserById } from "pages/Login/api/auth.api";
-import { updateUser } from "./api";
+import { updateUser, getUserById } from "./api";
 import { toast } from "react-toastify";
 
 export const Profile = () => {
