@@ -19,7 +19,7 @@ export const Login = () => {
     handleSubmit,
     formState: { errors },
   } = useForm({
-    mode: "onChange",
+    mode: "onSubmit",
     resolver: yupResolver(schemaLogin),
   });
 

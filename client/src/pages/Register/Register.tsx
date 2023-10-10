@@ -19,7 +19,7 @@ export const RegisterPage = () => {
     handleSubmit,
     formState: { errors },
   } = useForm({
-    mode: "onChange",
+    mode: "onSubmit",
     resolver: yupResolver(schemaLogin),
     defaultValues: {
       email: "",
