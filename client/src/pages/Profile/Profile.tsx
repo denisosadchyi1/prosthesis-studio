@@ -1,14 +1,14 @@
 import React, { useContext, useEffect, useState } from "react";
-import { useHttp } from "hooks/http.hook";
+import { useHttp } from "common/hooks/http.hook";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
-import Input from "components/Input";
-import { SpinnerLoader } from "components/UI";
-import { SignInBtn } from "components/SignInBtn";
+import Input from "common/components/Input";
+import { SpinnerLoader } from "common/components/UI";
+import { SignInBtn } from "common/components/SignInBtn";
 
-import { AuthContext } from "context/AuthContext";
-import { useAuth } from "hooks/auth.hook";
+import { AuthContext } from "common/context/AuthContext";
+import { useAuth } from "common/hooks/auth.hook";
 import { schemaLogin } from "./validation";
 
 import UserIcon from "assets/icons/userIcon2.svg";
@@ -22,8 +22,8 @@ import {
   UserIconImg,
   LoaderWrapper,
 } from "./styled";
-import { getUserById } from "api/auth.api";
-import { updateUser } from "api/user.api";
+import { getUserById } from "pages/Login/api/auth.api";
+import { updateUser } from "./api";
 import { toast } from "react-toastify";
 
 export const Profile = () => {
