@@ -13,7 +13,7 @@ import { auth } from "api/auth.api";
 import AuthInput from "components/Input/AuthInput";
 import { AuthButton } from "components/SignInBtn/AuthButton";
 
-export const Auth = () => {
+export const RegisterPage = () => {
   const {
     register,
     handleSubmit,
@@ -127,79 +127,5 @@ export const Auth = () => {
         </p>
       </div>
     </div>
-    // <Layout>
-    //   {loading ? (
-    //     <LoaderWrapper>
-    //       <SpinnerLoader />
-    //     </LoaderWrapper>
-    //   ) : (
-    //     <AuthWrapper>
-    //       <Title>Sign Up</Title>
-    //       <Form onSubmit={handleSubmit(registerHandler)}>
-    //         <InputWrapper>
-    //           <Input
-    //             label="Enter your email"
-    //             id="email"
-    //             name="email"
-    //             type="text"
-    //             labelForInput="email"
-    //             $padding="small"
-    //             register={register}
-    //             errors={errors}
-    //           />
-    //           {!isLogin && (
-    //             <>
-    //               <Input
-    //                 label="Enter your first name"
-    //                 id="firstName"
-    //                 name="firstName"
-    //                 type="text"
-    //                 labelForInput="First name"
-    //                 $padding="small"
-    //                 register={register}
-    //                 errors={errors}
-    //               />
-    //               <Input
-    //                 label="Enter your last name"
-    //                 id="lastName"
-    //                 name="lastName"
-    //                 type="text"
-    //                 labelForInput="Last name"
-    //                 $padding="small"
-    //                 register={register}
-    //                 errors={errors}
-    //               />
-    //             </>
-    //           )}
-    //           <Input
-    //             label="Enter you password"
-    //             id="password"
-    //             $padding="small"
-    //             name="password"
-    //             type="password"
-    //             labelForInput="Password"
-    //             register={register}
-    //             errors={errors}
-    //           />
-    //           <HaveAccountWrapper>
-    //             <a href="/login">Already have account?</a>
-    //           </HaveAccountWrapper>
-    //         </InputWrapper>
-    //         <ButtonWrapper>
-    //           {!isLogin && (
-    //             <SignInBtn
-    //               minWidth="300px"
-    //               text="Sign Up"
-    //               type="submit"
-    //               disabled={loading}
-    //               $bgColor={colors.orange}
-    //               $color={colors.white}
-    //             />
-    //           )}
-    //         </ButtonWrapper>
-    //       </Form>
-    //     </AuthWrapper>
-    //   )}
-    // </Layout>
   );
 };

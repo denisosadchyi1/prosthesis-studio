@@ -4,7 +4,7 @@ import { Switch, Route, Redirect } from "react-router-dom";
 import { LinksPage } from "pages/LinksPage";
 import CreatePage from "pages/CreatePage/CreatePage";
 import { DetailPage } from "pages/DetailPage";
-import { Auth } from "pages/Auth";
+import { Auth } from "pages/Register";
 import { Profile } from "pages/Profile";
 import { About } from "pages/About";
 import { Login } from "pages/Login";
