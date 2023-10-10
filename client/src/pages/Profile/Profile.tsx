@@ -12,7 +12,7 @@ import { useAuth } from "hooks/auth.hook";
 import { schemaLogin } from "./validation";
 
 import UserIcon from "assets/icons/userIcon2.svg";
-import { ButtonWrapper } from "pages/Auth/styled";
+import { ButtonWrapper } from "./styled";
 import colors from "static/colors";
 import {
   AuthWrapper,

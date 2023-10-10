@@ -66,7 +66,6 @@ export const UserIconImg = styled.img`
   margin: 10px auto 0 auto;
 `;
 
-
 export const LoaderWrapper = styled.div`
   position: absolute;
   top: 50%;
