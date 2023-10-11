@@ -1,5 +1,10 @@
+import { Gallery } from "features/gallery/Gallery";
 import React from "react";
 
 export const D3ModelsPage = () => {
-  return <div>D3ModelsPage</div>;
+  return (
+    <div className="max-h-full">
+      <Gallery />
+    </div>
+  );
 };
