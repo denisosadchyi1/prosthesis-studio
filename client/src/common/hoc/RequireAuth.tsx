@@ -10,7 +10,7 @@ const RequireAuth: FC<RequireAuthProps> = ({ children, isAuth }) => {
   const location = useLocation();
   const { loginPath } = paths;
 
-  console.log(isAuth, "isAuth");
+  // console.log(isAuth, "isAuth");
 
   if (!isAuth) {
     return <Navigate to={`/${loginPath}`} state={{ from: location }} />;
