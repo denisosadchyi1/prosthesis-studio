@@ -33,15 +33,12 @@ function App() {
         isAuthenticated,
       }}
     >
-      {isAuthenticated && <HamburgerMenu />}
-      {isAuthenticated && <Header />}
-      <Layout id="app-root">
+      <div id="app-root">
         <Container>{routes}</Container>
         <ToastNotification />
-      </Layout>
+      </div>
     </AuthContext.Provider>
   );
 }
 
 export default App;
-
