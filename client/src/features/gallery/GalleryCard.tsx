@@ -10,10 +10,10 @@ type Props = {
 export const GalleryCard = ({ src, title, path }: Props) => {
   return (
     <div className="mb-3 pb-1.5 overflow-hidden bg-secondary-background">
-      <NavLink to={path}>
-        <div className="flex flex-col">
+      <NavLink to={`prothesis/${path}`}>
+        <div className="flex flex-col items-center">
           <img src={src} alt={title} />
-          <span></span>
+          <span className="text-white">{title}</span>
         </div>
       </NavLink>
     </div>

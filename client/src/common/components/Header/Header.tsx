@@ -15,7 +15,7 @@ export const Header = () => {
     navigate(paths.loginPath);
   };
 
-  console.log(isAuthenticated, "isAuthenticated");
+  // console.log(isAuthenticated, "isAuthenticated");
 
   return (
     <header className="flex items-center py-5 bg-gray-900 justify-between">

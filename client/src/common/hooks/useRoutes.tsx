@@ -11,6 +11,7 @@ import { Layout } from "common/components/Layout/Layout";
 import { paths as routePaths } from "common/routes/routes";
 import { RequireAuth } from "common/hoc/RequireAuth";
 import { HomePage } from "pages/HomePage/HomePage";
+import { ProthesisPage } from "pages/ProthesisPage/ProthesisPage";
 
 export const useRoutes = (isAuth) => {
   const {
@@ -65,14 +66,9 @@ export const useRoutes = (isAuth) => {
             </RequireAuth>
           }
         />
-        <Route
-          path={_3dModelsPath}
-          element={
-            <RequireAuth isAuth={isAuth}>
-              <D3ModelsPage />
-            </RequireAuth>
-          }
-        />
+        <Route path={_3dModelsPath} element={<D3ModelsPage />}>
+          <Route path="prothesis/:path" element={<ProthesisPage />} />
+        </Route>
       </Route>
       <Route path={loginPath} element={<Login />} />
       <Route path={registerPath} element={<RegisterPage />} />
