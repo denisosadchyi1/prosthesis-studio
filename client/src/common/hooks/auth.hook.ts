@@ -1,5 +1,6 @@
+import { paths } from "common/routes/routes";
 import { useState, useCallback } from "react";
-import { useHistory } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
 const storageName = "userData";
 
@@ -9,14 +10,14 @@ interface IUserData {
 }
 
 export const useAuth = () => {
-  const history = useHistory();
+  const navigate = useNavigate();
+
   const userDataTest = JSON.parse(localStorage.getItem("userData"));
   const isAuth = JSON.parse(localStorage.getItem("userData"));
   const [userData, setUserData] = useState<IUserData>({
     token: isAuth && userDataTest.token ? userDataTest.token : null,
     userId: isAuth && userDataTest.userId ? userDataTest.userId : null,
   });
-
 
   const login = useCallback((token?: string, userId?: string) => {
     setUserData({
@@ -31,7 +32,7 @@ export const useAuth = () => {
         token,
       })
     );
-    history.push('/sneakers');
+    navigate(paths.homePath);
   }, []); // eslint-disable-line
 
   const logout = useCallback(() => {

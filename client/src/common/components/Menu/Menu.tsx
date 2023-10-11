@@ -6,7 +6,6 @@ import "./burger.css";
 import HamburgerIcon from "assets/icons/hamburgerIcon.png";
 
 export const HamburgerMenu = () => {
-
   return (
     <div className="testMenu">
       <Menu
@@ -15,16 +14,16 @@ export const HamburgerMenu = () => {
         left
         customBurgerIcon={<img src={HamburgerIcon} alt="Hamburger Menu" />}
       >
-        <NavLink id="home" className="menu-item" to="/teapot" exact>
+        <NavLink id="home" className="menu-item" to="/teapot">
           3D Teapot
         </NavLink>
-        <NavLink id="home" className="menu-item" to="/sneakers" exact>
+        <NavLink id="home" className="menu-item" to="/sneakers">
           3D Sneakers
         </NavLink>
-        <NavLink id="home" className="menu-item" to="/prothesis" exact>
+        <NavLink id="home" className="menu-item" to="/prothesis">
           3D Prothesis
         </NavLink>
-        <NavLink id="home" className="menu-item" to="/profile" exact>
+        <NavLink id="home" className="menu-item" to="/profile">
           Profile
         </NavLink>
         <NavLink id="about" className="menu-item" to="/about">

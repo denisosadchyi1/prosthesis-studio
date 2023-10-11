@@ -1,69 +1,72 @@
-import React from "react";
-import { Switch, Route, Redirect } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
-import { LinksPage } from "pages/LinksPage";
-import CreatePage from "pages/CreatePage/CreatePage";
-import { DetailPage } from "pages/DetailPage";
 import { RegisterPage } from "pages/Register";
 import { Profile } from "pages/Profile";
 import { About } from "pages/About";
 import { Login } from "pages/Login";
-import CreateTeapotPage from "pages/CreateTeapotPage";
-import { Contacts } from "pages/Contacts";
-import TestPage from "pages/TestPage/TestPage";
-import ProthesisPage from "pages/ProthesisPage/ProthesisPage";
-import ShoePage from "pages/ShoePage/ShoePage";
+import { MyModelsPage } from "pages/MyModels";
+import { D3ModelsPage } from "pages/D3ModelsPage";
+
+import { Layout } from "common/components/Layout/Layout";
+import { paths as routePaths } from "common/routes/routes";
+import { RequireAuth } from "common/hoc/RequireAuth";
 
 export const useRoutes = (isAuth) => {
+  const {
+    homePath,
+    profilePath,
+    aboutPath,
+    loginPath,
+    registerPath,
+    _3dModelsPath,
+    myModelsPath,
+  } = routePaths;
+
   return (
-    <>
-      {isAuth ? (
-        <Switch>
-          <Route path="/" exact>
-            <About />
-          </Route>
-          <Route path="/links" exact>
-            <LinksPage />
-          </Route>
-          <Route path="/profile" exact>
-            <Profile />
-          </Route>
-          <Route path="/sneakers" exact>
-            <CreatePage />
-          </Route>
-          <Route path="/teapot" exact>
-            <CreateTeapotPage />
-          </Route>
-          <Route path="/details/:id">
-            <DetailPage />
-          </Route>
-          <Route path="/about">
-            <About />
-          </Route>
-          <Route path="/contacts">
-            <Contacts />
-          </Route>
-          <Route path="/test">
-            <TestPage />
-          </Route>
-          <Route path="/prothesis">
-            <ProthesisPage />
-          </Route>
-          <Route path="/shoe">
-            <ShoePage />
-          </Route>
-        </Switch>
-      ) : (
-        <Switch>
-          <Route path="/" exact>
-            <Login />
-          </Route>
-          <Route path="/auth">
-            <RegisterPage />
-          </Route>
-          <Redirect to="/" />
-        </Switch>
-      )}
-    </>
+    <Routes>
+      <Route
+        path={homePath}
+        element={
+          <RequireAuth isAuth={isAuth}>
+            <Layout />
+          </RequireAuth>
+        }
+      >
+        <Route
+          path={profilePath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <Profile />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path={aboutPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <About />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path={_3dModelsPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <MyModelsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path={myModelsPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <D3ModelsPage />
+            </RequireAuth>
+          }
+        />
+      </Route>
+      <Route path={loginPath} element={<Login />} />
+      <Route path={registerPath} element={<RegisterPage />} />
+    </Routes>
   );
 };

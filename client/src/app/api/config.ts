@@ -1,13 +1,9 @@
 import axios from "axios";
-import { history } from "common/containers/history";
 
 // const API_URL = 'http://localhost:5000/api/';
 const API_URL = process.env.REACT_APP_API || "api/";
 
-const api = (
-  baseUrl = API_URL,
-  baseAccept = "text/plain",
-) => {
+const api = (baseUrl = API_URL, baseAccept = "text/plain") => {
   const isAuth = JSON.parse(localStorage.getItem("userData"));
   const userDataTest = JSON.parse(localStorage.getItem("userData"));
   const token = isAuth && userDataTest.token ? userDataTest.token : null;
@@ -25,7 +21,7 @@ const api = (
     },
     (error) => {
       if (error?.response?.status === 401) {
-        history.push("/");
+        throw new Error(error.message);
       }
       return Promise.reject(error);
     }

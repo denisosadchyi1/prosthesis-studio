@@ -1,15 +1,15 @@
 import React, { useContext } from "react";
-import { NavLink, useHistory } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 import { AuthContext } from "common/context/AuthContext";
 
 export const Navbar = () => {
   const { logout } = useContext(AuthContext);
-  const history = useHistory();
+  const navigate = useNavigate();
   const logoutHandler = (event) => {
     event.preventDefault();
     logout();
-    history.push("/");
+    navigate("/");
   };
   return (
     <nav>
