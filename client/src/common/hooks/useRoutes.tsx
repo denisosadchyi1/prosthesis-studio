@@ -10,6 +10,7 @@ import { D3ModelsPage } from "pages/D3ModelsPage";
 import { Layout } from "common/components/Layout/Layout";
 import { paths as routePaths } from "common/routes/routes";
 import { RequireAuth } from "common/hoc/RequireAuth";
+import { HomePage } from "pages/HomePage/HomePage";
 
 export const useRoutes = (isAuth) => {
   const {
@@ -32,6 +33,14 @@ export const useRoutes = (isAuth) => {
           </RequireAuth>
         }
       >
+        <Route
+          index
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <HomePage />
+            </RequireAuth>
+          }
+        />
         <Route
           path={profilePath}
           element={

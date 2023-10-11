@@ -1,16 +1,9 @@
-import React from "react";
+import "react-colorful/dist/index.css";
 
-import { Header } from "common/components/Header";
-import { HamburgerMenu } from "common/components/Menu";
-import { Layout } from "common/components/UI";
 import { ToastNotification } from "common/components/ToastNotification";
-
 import { AuthContext } from "common/context/AuthContext";
 import { useRoutes } from "common/hooks/useRoutes";
 import { useAuth } from "common/hooks/auth.hook";
-
-import "react-colorful/dist/index.css";
-import { Container } from "../styles/styled";
 
 interface IUserData {
   token?: string;
@@ -34,7 +27,7 @@ function App() {
       }}
     >
       <div id="app-root">
-        <Container>{routes}</Container>
+        <div className="bg-gray-900 px-7 h-screen">{routes}</div>
         <ToastNotification />
       </div>
     </AuthContext.Provider>
