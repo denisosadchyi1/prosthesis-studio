@@ -12,6 +12,7 @@ import { schemaLogin } from "./validation";
 import AuthInput from "common/components/Input/AuthInput";
 import { AuthButton } from "common/components/SignInBtn/AuthButton";
 import { NavLink } from "react-router-dom";
+import { paths } from "common/routes/routes";
 
 export const Login = () => {
   const {
@@ -86,7 +87,7 @@ export const Login = () => {
         <p className="mt-5 text-center text-sm text-gray-400">
           Not a member?{" "}
           <NavLink
-            to="/auth"
+            to={`/${paths.registerPath}`}
             className="font-semibold leading-6 text-indigo-400 hover:text-indigo-300"
           >
             Create account

@@ -75,9 +75,9 @@ export const Profile = () => {
       });
   };
 
-  useEffect(() => {
-    handleGetUserById();
-  }, []); //eslint-disable-line
+  // useEffect(() => {
+  //   handleGetUserById();
+  // }, []); //eslint-disable-line
 
   useEffect(() => {
     if (userData) {

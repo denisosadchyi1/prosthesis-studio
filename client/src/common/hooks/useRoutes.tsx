@@ -9,6 +9,7 @@ import { D3ModelsPage } from "pages/D3ModelsPage";
 
 import { Layout } from "common/components/Layout/Layout";
 import { paths as routePaths } from "common/routes/routes";
+import { RequireAuth } from "common/hoc/RequireAuth";
 
 export const useRoutes = (isAuth) => {
   const {
@@ -23,11 +24,46 @@ export const useRoutes = (isAuth) => {
 
   return (
     <Routes>
-      <Route path={homePath} element={<Layout />}>
-        <Route path={profilePath} element={<Profile />} />
-        <Route path={aboutPath} element={<About />} />
-        <Route path={_3dModelsPath} element={<MyModelsPage />} />
-        <Route path={myModelsPath} element={<D3ModelsPage />} />
+      <Route
+        path={homePath}
+        element={
+          <RequireAuth isAuth={isAuth}>
+            <Layout />
+          </RequireAuth>
+        }
+      >
+        <Route
+          path={profilePath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <Profile />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path={aboutPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <About />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path={_3dModelsPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <MyModelsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path={myModelsPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <D3ModelsPage />
+            </RequireAuth>
+          }
+        />
       </Route>
       <Route path={loginPath} element={<Login />} />
       <Route path={registerPath} element={<RegisterPage />} />

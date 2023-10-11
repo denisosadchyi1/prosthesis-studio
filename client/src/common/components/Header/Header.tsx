@@ -18,7 +18,7 @@ export const Header = () => {
   console.log(isAuthenticated, "isAuthenticated");
 
   return (
-    <header className="flex px-4 sm:px-6 md:px-8 py-5 bg-gray-900 justify-between">
+    <header className="flex items-center px-4 sm:px-6 md:px-8 py-5 bg-gray-900 justify-between">
       <div>
         <NavLink
           to={paths.homePath}
