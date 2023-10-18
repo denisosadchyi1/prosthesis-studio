@@ -3,7 +3,7 @@ import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 import { User, UserDocument } from '../auth/schema/user.schema';
 
-interface GetUserData {
+interface UserData {
   firstName: string;
   lastName: string;
   email: string;
@@ -14,8 +14,22 @@ export class UserService {
     @InjectModel(User.name) private readonly userModel: Model<UserDocument>,
   ) {}
 
-  async getUserById(id: string): Promise<GetUserData> {
+  async getUserById(id: string): Promise<UserData> {
     const user = await this.userModel.findById(id);
+    return {
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+    };
+  }
+  async updateUser(
+    id: string,
+    updateUserDto: Partial<User>,
+  ): Promise<UserData> {
+    const user = await this.userModel.findByIdAndUpdate(id, updateUserDto, {
+      new: true,
+    });
+
     return {
       email: user.email,
       firstName: user.firstName,
