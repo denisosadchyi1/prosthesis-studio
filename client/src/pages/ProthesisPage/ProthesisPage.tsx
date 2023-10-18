@@ -1,4 +1,5 @@
 // import LegProthesis from "pages/TestPage/TestPage";
+import ProthesisArm from "features/prothesisArm/ProthesisArm";
 import TestPage from "pages/TestPage/TestPage";
 // import LegProthesis from "pages/ProthesisPageTest/ProthesisPage";
 import { useParams } from "react-router-dom";
@@ -13,7 +14,7 @@ const getProthesis = (path: string) => {
     case ProthesisPath.leg:
       return <TestPage />;
     case ProthesisPath.arm:
-      return <TestPage />;
+      return <ProthesisArm />;
     default:
       return <div>TEST</div>;
   }
@@ -22,6 +23,6 @@ const getProthesis = (path: string) => {
 export const ProthesisPage = () => {
   let { path } = useParams();
   console.log(path, "path");
-  return <div>{getProthesis(path)}</div>;
+  return getProthesis(path);
   //   return <div>{getProthesis(path)}</div>;
 };
