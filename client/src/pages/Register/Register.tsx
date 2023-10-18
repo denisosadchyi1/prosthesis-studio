@@ -45,10 +45,8 @@ export const RegisterPage = () => {
     email = null,
     password,
   }: UserObj) => {
-    console.log(firstName, lastName, email, password, "firstName", "lastName");
     auth({ firstName, lastName, email, password })
-      .then(({ data }) => {
-        console.log(data, "data");
+      .then((data) => {
         message(data.message);
         login(data.token, data.userId);
         toast.success("You are welcome! Enjoy the application :)");

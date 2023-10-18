@@ -40,9 +40,9 @@ export const Login = () => {
     email = null,
     password,
   }: UserObj) => {
-    userLogin({ firstName, lastName, email, password })
-      .then(({ data }) => {
-        login(data.token, data.userId);
+    userLogin({ email, password })
+      .then((data) => {
+        login(data.token, data.email);
         toast.success("You are welcome! Enjoy the application :)");
       })
       .catch((error) => {
