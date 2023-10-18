@@ -43,7 +43,7 @@ export class AuthService {
     return {
       token,
       email,
-      userId,
+      userId: user._id.toString(),
       lastName,
       firstName,
     };
@@ -53,10 +53,14 @@ export class AuthService {
     const { email, password } = loginDto;
 
     const user = await this.userModel.findOne({ email });
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+
     const passwordIsMatched = await bcrypt.compare(password, user.password);
 
-    if (!user || !passwordIsMatched) {
-      throw new UnauthorizedException('Invalid email or password');
+    if (!passwordIsMatched) {
+      throw new UnauthorizedException('Invalid password');
     }
 
     const token = this.jwtService.sign({ id: user._id });

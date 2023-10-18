@@ -2,10 +2,10 @@ import {
   Controller,
   Get,
   Patch,
-  NotFoundException,
   Param,
   Res,
   Body,
+  Delete,
 } from '@nestjs/common';
 import { Response } from 'express';
 import { UserService } from './user.service';
@@ -18,10 +18,6 @@ export class UserController {
   async getUser(@Param('id') id: string, @Res() res: Response) {
     const user = await this.userService.getUserById(id);
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-
     res.json(user);
   }
   @Patch('/:id')
@@ -32,10 +28,12 @@ export class UserController {
   ) {
     const user = await this.userService.updateUser(id, updateUserDto);
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-
     res.json(user);
+  }
+  @Delete('/:id')
+  async deleteUser(@Param('id') id: string, @Res() res: Response) {
+    await this.userService.deleteUser(id);
+
+    res.json({ message: 'User deleted successfully' });
   }
 }
