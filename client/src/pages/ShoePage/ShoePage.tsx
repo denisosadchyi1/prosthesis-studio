@@ -8,7 +8,7 @@ import {
   OrbitControls,
 } from "@react-three/drei";
 import { HexColorPicker } from "react-colorful";
-import { proxy, useProxy } from "valtio";
+import { proxy, useSnapshot } from "valtio";
 
 import { CanvasWrapper, PickerWrapper } from "./styled";
 
@@ -51,7 +51,7 @@ const state = proxy({
 
 function Shoe() {
   const ref = useRef();
-  const snap = useProxy(state);
+  const snap = useSnapshot(state);
   // Drei's useGLTF hook sets up draco automatically, that's how it differs from useLoader(GLTFLoader, url)
   // { nodes, materials } are extras that come from useLoader, these do not exist in threejs/GLTFLoader
   // nodes is a named collection of meshes, materials a named collection of materials
@@ -92,7 +92,7 @@ function Shoe() {
 }
 
 function Picker() {
-  const snap = useProxy(state);
+  const snap = useSnapshot(state);
   console.log(snap.current, "test");
   return (
     <div style={{ display: snap.current ? "block" : "none" }}>

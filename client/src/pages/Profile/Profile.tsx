@@ -24,7 +24,6 @@ import { schemaLogin } from "./validation";
 // } from "./styled";
 // import { updateUser, getUserById } from "./api";
 // import { toast } from "react-toastify";
-import { useGetUserByIdQuery, useUpdatedUserByIdMutation } from "./api";
 import AuthInput from "common/components/Input/AuthInput";
 
 export const Profile = () => {
@@ -32,8 +31,8 @@ export const Profile = () => {
   // const { logout } = useAuth();
   // const { loading } = useHttp();
   const [userData, setUserData] = useState<UserObj>();
-  const { data } = useGetUserByIdQuery(userId);
-  const [updatedUserById] = useUpdatedUserByIdMutation();
+  // const { data } = useGetUserByIdQuery(userId);
+  // const [updatedUserById] = useUpdatedUserByIdMutation();
 
   const {
     register,
@@ -44,33 +43,53 @@ export const Profile = () => {
     mode: "onChange",
     resolver: yupResolver(schemaLogin),
     defaultValues: {
-      email: data?.email,
-      firstName: userData?.firstName,
-      lastName: data?.lastName,
+      // email: data?.email,
+      // firstName: userData?.firstName,
+      // lastName: data?.lastName,
     },
   });
 
   console.log(errors);
 
-  const fetchUserData = useCallback(() => {
-    setUserData(data);
-    reset(data);
-  }, [data, reset]);
+  // const fetchUserData = useCallback(() => {
+  //   setUserData(data);
+  //   reset(data);
+  // }, [data, reset]);
+  // const handleGetUserById = () => {
+  //   // getUserById(userId)
+  //   //   .then(({ data: { firstName, lastName, email, password } }) => {
+  //   //     setUserData({ firstName, lastName, email, password });
+  //   //   })
+  //   //   .catch((error) => {
+  //   //     console.log(error);
+  //   //     logout();
+  //   //   });
+  // };
 
-  useEffect(() => {
-    fetchUserData();
-  }, [fetchUserData]);
+  const handleUpdateUser = ({
+    firstName,
+    lastName,
+    email = null,
+    password,
+  }: UserObj) => {
+    const userObj: UserObj = { firstName, lastName, email, password };
 
-  const handleUpdateUser = ({ firstName, lastName, email = null }: UserObj) => {
-    const userObj: UserObj = { firstName, lastName, email };
-
-    updatedUserById({
-      id: userId,
-      user: userObj,
-    });
-
-    console.log(userObj);
+    //   updateUser(userId, userObj)
+    //     .then(() => {
+    //       toast.success("User update successfully");
+    //     })
+    //     .catch(() => {
+    //       console.log("ERROR");
+    //     });
   };
+
+  // useEffect(() => {
+  //   handleGetUserById();
+  // }, []); //eslint-disable-line
+
+  // useEffect(() => {
+  //   fetchUserData();
+  // }, [fetchUserData]);
 
   return (
     <>
@@ -126,7 +145,8 @@ export const Profile = () => {
               <button
                 type="submit"
                 disabled={
-                  !!errors.email || !!errors.firstName || !!errors.lastName
+                  false
+                  // !!errors.email || !!errors.firstName || !!errors.lastName
                 }
                 className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               >

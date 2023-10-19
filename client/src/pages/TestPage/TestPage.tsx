@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useEffect, useState, Suspense, useRef } from "react";
+import React, { useEffect, useState, Suspense, useRef, lazy } from "react";
 import { Canvas, useFrame } from "react-three-fiber";
 import {
   ContactShadows,
@@ -8,32 +8,11 @@ import {
   OrbitControls,
 } from "@react-three/drei";
 import { HexColorPicker } from "react-colorful";
-import { proxy, useProxy } from "valtio";
+import { proxy, useSnapshot } from "valtio";
 
 import { CanvasWrapper, PickerWrapper } from "./styled";
 
-// const state = proxy({
-//   current: null,
-//   items: {
-//     laces: "#ffffff",
-//     mesh: "#ffffff",
-//     caps: "#ffffff",
-//     inner: "#ffffff",
-//     sole: "#ffffff",
-//     stripes: "#ffffff",
-//     band: "#ffffff",
-//     patch: "#ffffff",
-//   },
-// });
-
-// const state = proxy({
-//   current: null,
-//   items: {
-//     Material: "#ffffff",
-//   },
-// });
-
-const state = proxy({
+const customState = proxy({
   current: null,
   items: {
     Black: "#ffffff",
@@ -67,20 +46,20 @@ const materialState = proxy({
 
 function Shoe() {
   const ref = useRef();
-  const snap = useProxy(state);
-  const snapMaterial = useProxy(state);
+  const snap = useSnapshot(customState);
+  const snapMaterial = useSnapshot(customState);
   // Drei's useGLTF hook sets up draco automatically, that's how it differs from useLoader(GLTFLoader, url)
   // { nodes, materials } are extras that come from useLoader, these do not exist in threejs/GLTFLoader
   // nodes is a named collection of meshes, materials a named collection of materials
-  const { nodes: shoeNodes, materials: shoeMaterials } =
-    useGLTF("prothesis.glb");
+  // const { nodes: shoeNodes, materials: shoeMaterials } =
+  //   useGLTF("prothesis.glb");
   // const { nodes: shoeNodes, materials: shoeMaterials } =
   //   useGLTF("shoe-draco.glb");
   // const { nodes: shoeNodes, materials: shoeMaterials } =
   //   useGLTF("shoe-draco.glb");
-  const { nodes, materials } = useGLTF("leg_prosthesis.glb");
+  const { nodes, materials } = useGLTF("/leg_prosthesis.glb");
   // const { nodes, materials } = useGLTF("leg_prosthesis.glb");
-  console.log(materials, "material");
+  console.log(nodes, materials, "material");
   // console.log(nodes);
   // Animate model
   // useFrame((state) => {
@@ -103,8 +82,6 @@ function Shoe() {
 
   // Using the GLTFJSX output here to wire in app-state and hook up events
 
-  // console.log(nodes, "nodes");
-
   return (
     <group
       ref={ref}
@@ -115,11 +92,11 @@ function Shoe() {
         set(e.object.material.name);
       }}
       onPointerOut={(e) => e.intersections.length === 0 && set(null)}
-      onPointerMissed={() => (state.current = null)}
+      onPointerMissed={() => (customState.current = null)}
       onPointerDown={(e) => {
         e.stopPropagation();
         console.log(e);
-        state.current = e.object.material.name;
+        customState.current = e.object.material.name;
       }}
     >
       <group
@@ -131,70 +108,70 @@ function Shoe() {
         <group rotation={[Math.PI / 2, 0, 0]}>
           <mesh
             geometry={nodes.defaultMaterial.geometry}
-            material={shoeMaterials.Metall}
+            material={materials.Metall}
             position={[12.694, 181.039, 4.67]}
             rotation={[0, -Math.PI / 2, 0]}
             material-color={snap.items.Metall}
           />
           <mesh
             geometry={nodes.defaultMaterial_1.geometry}
-            material={shoeMaterials.Black}
+            material={materials.Black}
             position={[24.407, 0, -0.414]}
             rotation={[-Math.PI / 2, 0, 0]}
             material-color={snap.items.Black}
           />
           <mesh
             geometry={nodes.defaultMaterial_2.geometry}
-            material={shoeMaterials.Metall}
+            material={materials.Metall}
             position={[24.407, 0, -0.414]}
             rotation={[-Math.PI / 2, 0, 0]}
             material-color={snap.items.Metall}
           />
           <mesh
             geometry={nodes.defaultMaterial_3.geometry}
-            material={shoeMaterials.Plastic_socket}
+            material={materials.Plastic_socket}
             position={[11.29, 298.101, -0.674]}
             rotation={[-Math.PI / 2, 0, 0]}
             material-color={snap.items.Plastic_socket}
           />
           <mesh
             geometry={nodes.defaultMaterial_4.geometry}
-            material={shoeMaterials.plastic_01}
+            material={materials.plastic_01}
             position={[23.703, 242.425, 15.53]}
             rotation={[-Math.PI / 2, 0, 0]}
             material-color={snap.items.plastic_01}
           />
           <mesh
             geometry={nodes.defaultMaterial_5.geometry}
-            material={shoeMaterials.silicone}
+            material={materials.silicone}
             position={[23.703, 247.373, 15.53]}
             rotation={[-Math.PI / 2, 0, 0]}
             material-color={snap.items.silicone}
           />
           <mesh
             geometry={nodes.defaultMaterial_6.geometry}
-            material={shoeMaterials.Metall}
+            material={materials.Metall}
             position={[24.407, 84.251, 27.373]}
             rotation={[0.674, -0.003, 0.003]}
             material-color={snap.items.Metall}
           />
           <mesh
             geometry={nodes.defaultMaterial_7.geometry}
-            material={shoeMaterials.Metall}
+            material={materials.Metall}
             position={[24.407, 78.36, 19.419]}
             rotation={[-1.641, 0, 0]}
             material-color={snap.items.Metall}
           />
           <mesh
             geometry={nodes.defaultMaterial_8.geometry}
-            material={shoeMaterials.Metall}
+            material={materials.Metall}
             position={[23.703, 109.228, 33.521]}
             rotation={[-1.641, 0, 0]}
             material-color={snap.items.Metall}
           />
           <mesh
             geometry={nodes.defaultMaterial_9.geometry}
-            material={shoeMaterials.Metall}
+            material={materials.Metall}
             position={[24.407, 78.36, 19.419]}
             rotation={[-1.641, 0, 0]}
             material-color={snap.items.Metall}
@@ -222,14 +199,14 @@ function Shoe() {
 }
 
 function Picker() {
-  const snap = useProxy(state);
+  const snap = useSnapshot(customState);
   console.log(snap.current, "test");
   return (
     <div style={{ display: snap.current ? "block" : "none" }}>
       <HexColorPicker
         className="picker"
         color={snap.items[snap.current]}
-        onChange={(color) => (state.items[snap.current] = color)}
+        onChange={(color) => (customState.items[snap.current] = color)}
       />
       {/* <div className="mt-7">
         <HexColorPicker
@@ -247,6 +224,7 @@ export default function TestPage() {
   useGLTF.preload("leg_prosthesis.glb");
   // useGLTF.preload("shoe-draco.glb");
   return (
+    // <div className="absolute z-30 top-0 w-[700px] h-[700px]">
     <>
       <CanvasWrapper>
         <Canvas
@@ -254,11 +232,12 @@ export default function TestPage() {
           // pixelratio={[0, 0.5]}
           // camera={{ position: [0, 0, 0] }}
           pixelratio={[1, 1.5]}
-          camera={{ fov: 125, position: [100, 10, 250] }}
+          camera={{ fov: 105, position: [200, 10, 250] }}
           // camera={{ position: [0, 3, 0], fov: 10 }}
-          style={{ height: "1500px", width: "1300px" }}
+          style={{ height: "1000px", width: "1000px" }}
           id="canvas"
         >
+          <Shoe />
           <ambientLight intensity={0.3} />
           <spotLight
             intensity={0.3}
