@@ -10,7 +10,7 @@ import {
 import { Response } from 'express';
 import { UserService } from './user.service';
 import { updateDto } from './dto/update.dto';
-@Controller('api/users')
+@Controller('api/user')
 export class UserController {
   constructor(private userService: UserService) {}
 
@@ -26,9 +26,9 @@ export class UserController {
     @Param('id') id: string,
     @Res() res: Response,
   ) {
-    const user = await this.userService.updateUser(id, updateUserDto);
+    const message = await this.userService.updateUser(id, updateUserDto);
 
-    res.json(user);
+    res.json(message);
   }
   @Delete('/:id')
   async deleteUser(@Param('id') id: string, @Res() res: Response) {

@@ -1,38 +1,27 @@
-import React, { useCallback, useContext, useEffect, useState } from "react";
-import { useHttp } from "common/hooks/http.hook";
+import { useEffect, useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
-// import Input from "common/components/Input";
-// import { SpinnerLoader } from "common/components/UI";
-// import { SignInBtn } from "common/components/SignInBtn";
-
-import { AuthContext } from "common/context/AuthContext";
-import { useAuth } from "common/hooks/auth.hook";
 import { schemaLogin } from "./validation";
 
-// import UserIcon from "assets/icons/userIcon2.svg";
-// import { ButtonWrapper } from "./styled";
-// import colors from "static/colors";
-// import {
-//   AuthWrapper,
-//   InputWrapper,
-//   Form,
-//   Title,
-//   UserIconImg,
-//   LoaderWrapper,
-// } from "./styled";
-// import { updateUser, getUserById } from "./api";
-// import { toast } from "react-toastify";
+import { toast } from "react-toastify";
 import AuthInput from "common/components/Input/AuthInput";
+import { ModalEnum, useModal } from "common/hooks/useModal";
+import {
+  UpdateUser,
+  useGetUserQuery,
+  useUpdateUserMutation,
+  useDeleteUserMutation,
+} from "app/api/user.api";
+import { useAuth } from "common/hooks/auth.hook";
 
 export const Profile = () => {
-  const { userId } = useContext(AuthContext);
-  // const { logout } = useAuth();
-  // const { loading } = useHttp();
-  const [userData, setUserData] = useState<UserObj>();
-  // const { data } = useGetUserByIdQuery(userId);
-  // const [updatedUserById] = useUpdatedUserByIdMutation();
+  const { userId, token, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const { Modal } = useModal();
+  const { data, refetch } = useGetUserQuery({ id: userId, token });
+  const [updateUser] = useUpdateUserMutation();
+  const [deleteUser] = useDeleteUserMutation();
 
   const {
     register,
@@ -43,53 +32,49 @@ export const Profile = () => {
     mode: "onChange",
     resolver: yupResolver(schemaLogin),
     defaultValues: {
-      // email: data?.email,
-      // firstName: userData?.firstName,
-      // lastName: data?.lastName,
+      email: data?.email,
+      firstName: data?.firstName,
+      lastName: data?.lastName,
     },
   });
 
-  console.log(errors);
+  useEffect(() => {
+    reset(data);
+  }, [data, reset]);
 
-  // const fetchUserData = useCallback(() => {
-  //   setUserData(data);
-  //   reset(data);
-  // }, [data, reset]);
-  // const handleGetUserById = () => {
-  //   // getUserById(userId)
-  //   //   .then(({ data: { firstName, lastName, email, password } }) => {
-  //   //     setUserData({ firstName, lastName, email, password });
-  //   //   })
-  //   //   .catch((error) => {
-  //   //     console.log(error);
-  //   //     logout();
-  //   //   });
-  // };
-
-  const handleUpdateUser = ({
+  const handleUpdateUser = async ({
     firstName,
     lastName,
-    email = null,
-    password,
-  }: UserObj) => {
-    const userObj: UserObj = { firstName, lastName, email, password };
+  }: Omit<UpdateUser, "email">) => {
+    try {
+      if (data.firstName !== firstName || data.lastName !== lastName) {
+        const { message } = await updateUser({
+          id: userId,
+          token,
+          newUser: { firstName, lastName },
+        }).unwrap();
 
-    //   updateUser(userId, userObj)
-    //     .then(() => {
-    //       toast.success("User update successfully");
-    //     })
-    //     .catch(() => {
-    //       console.log("ERROR");
-    //     });
+        refetch();
+        toast.success(message);
+      }
+    } catch (err) {
+      toast.error(err.data.message);
+    }
   };
 
-  // useEffect(() => {
-  //   handleGetUserById();
-  // }, []); //eslint-disable-line
+  const handleDeleteUser = async () => {
+    try {
+      const { message } = await deleteUser({
+        id: userId,
+        token,
+      }).unwrap();
 
-  // useEffect(() => {
-  //   fetchUserData();
-  // }, [fetchUserData]);
+      logout();
+      toast.success(message);
+    } catch (err) {
+      toast.error(err.data.message);
+    }
+  };
 
   return (
     <>
@@ -103,6 +88,17 @@ export const Profile = () => {
               Use a permanent address where you can receive mail.
             </p>
           </div>
+
+          <Modal
+            type={ModalEnum.DELETE}
+            open={open}
+            onClose={() => setOpen(false)}
+            acceptFn={handleDeleteUser}
+            confirmText="
+Are you sure you want to delete your account? All
+of your data will be permanently removed from our
+servers forever. This action cannot be undone."
+          />
 
           <form
             className="md:col-span-2"
@@ -136,6 +132,7 @@ export const Profile = () => {
                   type="email"
                   errors={errors}
                   register={register}
+                  disabled={true}
                   label={"Email address"}
                 />
               </div>
@@ -145,8 +142,7 @@ export const Profile = () => {
               <button
                 type="submit"
                 disabled={
-                  false
-                  // !!errors.email || !!errors.firstName || !!errors.lastName
+                  !!errors.email || !!errors.firstName || !!errors.lastName
                 }
                 className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               >
@@ -211,14 +207,14 @@ export const Profile = () => {
             </p>
           </div>
 
-          <form className="flex items-start md:col-span-2">
+          <div className="flex items-start md:col-span-2">
             <button
-              type="submit"
+              onClick={() => setOpen(true)}
               className="rounded-md bg-red-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-400"
             >
               Yes, delete my account
             </button>
-          </form>
+          </div>
         </div>
       </div>
     </>

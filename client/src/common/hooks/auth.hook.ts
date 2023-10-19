@@ -41,6 +41,7 @@ export const useAuth = () => {
       userId: null,
     });
     localStorage.removeItem(storageName);
+    navigate(`/${paths.loginPath}`);
   }, []);
 
   return { login, logout, ...userData };

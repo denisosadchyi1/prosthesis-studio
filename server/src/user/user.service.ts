@@ -30,19 +30,13 @@ export class UserService {
   async updateUser(
     id: string,
     updateUserDto: Partial<User>,
-  ): Promise<UserData> {
-    const user = await this.userModel.findByIdAndUpdate(id, updateUserDto, {
+  ): Promise<{ message: string }> {
+    await this.userModel.findByIdAndUpdate(id, updateUserDto, {
       new: true,
     });
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-
     return {
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
+      message: 'Updated successfully',
     };
   }
 
