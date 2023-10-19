@@ -27,7 +27,7 @@ function App() {
       }}
     >
       <div id="app-root">
-        <div className="bg-gray-900 px-7 h-screen">{routes}</div>
+        <div className="bg-gray-900 min-h-screen px-7">{routes}</div>
         <ToastNotification />
       </div>
     </AuthContext.Provider>

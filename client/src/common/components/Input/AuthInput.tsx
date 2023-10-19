@@ -14,6 +14,7 @@ export const AuthInput: FC<AuthInputProps> = ({
   name,
   type,
   required,
+  defaultValue,
   errors,
   id,
   placeholder,
@@ -34,6 +35,7 @@ export const AuthInput: FC<AuthInputProps> = ({
           id={id}
           type={type}
           name={name}
+          defaultValue={defaultValue}
           autoComplete={name}
           onChange={onChange}
           placeholder={placeholder}

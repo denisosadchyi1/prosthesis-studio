@@ -17,10 +17,10 @@ export const AuthWrapper = styled.div`
   border-radius: 30px;
   padding: 50px 50px 30px;
   width: 594px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  /* position: absolute; */
+  /* top: 50%; */
+  /* left: 50%; */
+  /* transform: translate(-50%, -50%); */
   z-index: 10;
 `;
 
