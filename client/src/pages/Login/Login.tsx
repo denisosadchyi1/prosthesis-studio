@@ -1,18 +1,15 @@
-import { useEffect, useContext } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { toast } from "react-toastify";
 
-import { useHttp } from "common/hooks/http.hook";
-import { userLogin } from "./api";
-import { useMessage } from "common/hooks/message.hook";
-import { AuthContext } from "common/context/AuthContext";
 import { schemaLogin } from "./validation";
 
 import AuthInput from "common/components/Input/AuthInput";
 import { AuthButton } from "common/components/SignInBtn/AuthButton";
 import { NavLink } from "react-router-dom";
 import { paths } from "common/routes/routes";
+import { SignInRequest, useSignInMutation } from "app/api";
+import { useAuth } from "common/hooks/auth.hook";
 
 export const Login = () => {
   const {
@@ -24,31 +21,20 @@ export const Login = () => {
     resolver: yupResolver(schemaLogin),
   });
 
-  const message = useMessage();
-  const { login } = useContext(AuthContext);
-  const { clearError } = useHttp();
-  const { error } = useHttp();
+  const { login } = useAuth();
+  const [signIn] = useSignInMutation();
 
-  useEffect(() => {
-    message(error);
-    clearError();
-  }, [error, message, clearError]);
+  const loginHandler = async ({ email, password }: SignInRequest) => {
+    try {
+      const { token, userId } = await signIn({ email, password }).unwrap();
 
-  const loginHandler = ({
-    firstName,
-    lastName,
-    email = null,
-    password,
-  }: UserObj) => {
-    userLogin({ email, password })
-      .then((data) => {
-        login(data.token, data.email);
-        toast.success("You are welcome! Enjoy the application :)");
-      })
-      .catch((error) => {
-        toast.error("Your email or password is incorrect");
-        console.log(error);
-      });
+      console.log(userId, "signIn log");
+
+      if (token && userId) login(token, userId);
+      toast.success("You are welcome! Enjoy the application :)");
+    } catch (err) {
+      toast.error(err.data.message);
+    }
   };
 
   return (

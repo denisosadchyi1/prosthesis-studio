@@ -26,3 +26,20 @@ export const userLogin = async (
 
   return response.data;
 };
+
+// import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+
+// export const signInApi = createApi({
+//   baseQuery: fetchBaseQuery({ baseUrl: "/api/auth" }),
+//   endpoints: (builder) => ({
+//     signIn: builder.mutation({
+//       query: (credentials) => ({
+//         url: "/login",
+//         method: "POST",
+//         body: credentials,
+//       }),
+//     }),
+//   }),
+// });
+
+// export const { useSignInMutation } = signInApi;

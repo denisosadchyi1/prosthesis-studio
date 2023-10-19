@@ -1,17 +1,14 @@
-import React, { useEffect, useContext } from "react";
 import { useForm } from "react-hook-form";
 import { NavLink } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { toast } from "react-toastify";
 
-import { useHttp } from "common/hooks/http.hook";
-import { useMessage } from "common/hooks/message.hook";
-import { AuthContext } from "common/context/AuthContext";
 import { schemaLogin } from "./validation";
 
-import { auth } from "./api";
 import AuthInput from "common/components/Input/AuthInput";
 import { AuthButton } from "common/components/SignInBtn/AuthButton";
+import { SignUpRequest, useSignUpMutation } from "app/api";
+import { useAuth } from "common/hooks/auth.hook";
 
 export const RegisterPage = () => {
   const {
@@ -21,40 +18,22 @@ export const RegisterPage = () => {
   } = useForm({
     mode: "onSubmit",
     resolver: yupResolver(schemaLogin),
-    defaultValues: {
-      email: "",
-      firstName: "",
-      lastName: "",
-      password: "",
-    },
   });
 
-  const message = useMessage();
-  const { login } = useContext(AuthContext);
-  const { clearError } = useHttp();
-  const { error } = useHttp();
+  const { login } = useAuth();
+  const [signUp] = useSignUpMutation();
 
-  useEffect(() => {
-    message(error);
-    clearError();
-  }, [error, message, clearError]);
+  const registerHandler = async (user: SignUpRequest) => {
+    try {
+      const { token, userId } = await signUp(user).unwrap();
 
-  const registerHandler = ({
-    firstName,
-    lastName,
-    email = null,
-    password,
-  }: UserObj) => {
-    auth({ firstName, lastName, email, password })
-      .then((data) => {
-        message(data.message);
-        login(data.token, data.userId);
-        toast.success("You are welcome! Enjoy the application :)");
-      })
-      .catch((error) => {
-        console.log(error);
-        toast.error("User with this email exist now");
-      });
+      console.log(userId, "signUp log");
+
+      if (token && userId) login(token, userId);
+      toast.success("You are welcome! Enjoy the application :)");
+    } catch (err) {
+      toast.error(err.data.message);
+    }
   };
 
   return (
