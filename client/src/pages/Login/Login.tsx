@@ -8,7 +8,7 @@ import AuthInput from "common/components/Input/AuthInput";
 import { AuthButton } from "common/components/SignInBtn/AuthButton";
 import { NavLink } from "react-router-dom";
 import { paths } from "common/routes/routes";
-import { SignInRequest, useSignInMutation } from "app/api";
+import { SignInRequest, useSignInMutation } from "app/api/auth.api";
 import { useAuth } from "common/hooks/auth.hook";
 
 export const Login = () => {

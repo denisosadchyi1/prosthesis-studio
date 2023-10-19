@@ -7,7 +7,7 @@ import { schemaLogin } from "./validation";
 
 import AuthInput from "common/components/Input/AuthInput";
 import { AuthButton } from "common/components/SignInBtn/AuthButton";
-import { SignUpRequest, useSignUpMutation } from "app/api";
+import { SignUpRequest, useSignUpMutation } from "app/api/auth.api";
 import { useAuth } from "common/hooks/auth.hook";
 
 export const RegisterPage = () => {

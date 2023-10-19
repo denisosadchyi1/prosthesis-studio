@@ -22,7 +22,7 @@ import {
   UserIconImg,
   LoaderWrapper,
 } from "./styled";
-import { updateUser, getUserById } from "./api";
+// import { updateUser, getUserById } from "./api";
 import { toast } from "react-toastify";
 
 export const Profile = () => {
@@ -48,14 +48,14 @@ export const Profile = () => {
   });
 
   const handleGetUserById = () => {
-    getUserById(userId)
-      .then(({ data: { firstName, lastName, email, password } }) => {
-        setUserData({ firstName, lastName, email, password });
-      })
-      .catch((error) => {
-        console.log(error);
-        logout();
-      });
+    // getUserById(userId)
+    //   .then(({ data: { firstName, lastName, email, password } }) => {
+    //     setUserData({ firstName, lastName, email, password });
+    //   })
+    //   .catch((error) => {
+    //     console.log(error);
+    //     logout();
+    //   });
   };
 
   const handleUpdateUser = ({
@@ -66,13 +66,13 @@ export const Profile = () => {
   }: UserObj) => {
     const userObj: UserObj = { firstName, lastName, email, password };
 
-    updateUser(userId, userObj)
-      .then(() => {
-        toast.success("User update successfully");
-      })
-      .catch(() => {
-        console.log("ERROR");
-      });
+    //   updateUser(userId, userObj)
+    //     .then(() => {
+    //       toast.success("User update successfully");
+    //     })
+    //     .catch(() => {
+    //       console.log("ERROR");
+    //     });
   };
 
   // useEffect(() => {
