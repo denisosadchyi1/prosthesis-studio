@@ -2,7 +2,7 @@ declare interface IInput {
   register?: (
     Ref: string,
     // eslint-disable-next-line
-    RegisterOptions?: any,
+    RegisterOptions?: any
   ) => {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onBlur: (e: React.FocusEvent<HTMLInputElement>) => void;
@@ -30,4 +30,12 @@ declare interface UserObj {
   lastName: string;
   password?: string;
   email: string;
+}
+
+declare interface NewUserObj {
+  firstName: string;
+  lastName: string;
+  email: string;
+  token: string;
+  userId: string;
 }
