@@ -3,10 +3,9 @@ import { ConfigService } from '@nestjs/config';
 import {
   S3Client,
   PutObjectCommand,
-  //   GetObjectCommand,
+  GetObjectCommand,
 } from '@aws-sdk/client-s3';
-import * as fs from 'fs';
-// import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
+import { CustomModelProps } from 'src/models/models.service';
 
 const expirationDate = new Date();
 expirationDate.setFullYear(expirationDate.getFullYear() + 1);
@@ -18,25 +17,34 @@ export class AmazonS3Service {
   });
 
   constructor(private readonly configService: ConfigService) {}
-  async upload(filePath: string, userId: string, modelId: string) {
-    console.log(filePath, 'filePath');
-    console.log(userId, 'userId');
-    console.log(modelId, 'modelId');
-
-    const fileContent = fs.readFileSync(filePath);
-    const fileName = filePath.split('/').pop();
-
+  async uploadCustomModel(data: CustomModelProps) {
     try {
       await this.s3Client.send(
         new PutObjectCommand({
           Bucket: 'mern-app-test',
-          Key: `${userId}/${modelId}/${fileName}`,
-          Body: fileContent,
+          Key: `${data.userId}/${data.modelId}/${data.customModelId}.json`,
+          Body: JSON.stringify(data.model),
           Expires: expirationDate,
         }),
       );
     } catch (err) {
-      throw new Error('Error S3');
+      throw new Error('Error save custom model S3');
+    }
+  }
+  async getCustomModelById(data: Omit<CustomModelProps, 'model'>) {
+    const getObjectCommand = new GetObjectCommand({
+      Bucket: 'mern-app-test',
+      Key: `${data.userId}/${data.modelId}/${data.customModelId}.json`,
+    });
+
+    try {
+      const response = await this.s3Client.send(getObjectCommand);
+
+      const model = await response.Body.transformToString();
+
+      return JSON.parse(model);
+    } catch (err) {
+      throw new Error('Error get custom model S3');
     }
   }
 }

@@ -1,15 +1,13 @@
 import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import * as path from 'path';
-import { v4 as uuidv4 } from 'uuid';
 import * as fs from 'fs';
 
 @Injectable()
 export class FileService {
-  async createFile(data: any) {
+  async createFile({ data, fileName }: { data: any; fileName: string }) {
     const outputDirectory = 'data';
     try {
-      const filename = `${uuidv4()}.json`;
-      const filePath = path.join(outputDirectory, filename);
+      const filePath = path.join(outputDirectory, fileName);
 
       try {
         await fs.writeFile(filePath, JSON.stringify(data, null, 2), (err) => {

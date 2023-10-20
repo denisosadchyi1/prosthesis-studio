@@ -1,33 +1,36 @@
 import { Injectable } from '@nestjs/common';
-import { CreateModelDto } from './dto/createModel.dto';
 import { AmazonS3Service } from 'src/amazon/amazon-s3.service';
-import { FileService } from 'src/file/file.service';
-// import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from 'uuid';
 
-export interface AuthResponse {
-  email: string;
-  lastName: string;
-  firstName: string;
-  token: string;
+export interface CustomModelProps {
+  model: any;
   userId: string;
+  modelId: string;
+  customModelId: string;
 }
 
 @Injectable()
 export class ModelsService {
-  constructor(
-    private readonly amazonS3Service: AmazonS3Service,
-    private readonly fileService: FileService,
-  ) {}
-  async create(data: CreateModelDto): Promise<any> {
-    const filePath = await this.fileService.createFile(data.model);
-    const userId = data.userId;
-    const modelId = data.model.modelId;
+  constructor(private readonly amazonS3Service: AmazonS3Service) {}
+  async createModel(
+    data: Omit<CustomModelProps, 'customModelId'>,
+  ): Promise<any> {
+    const customModelId = uuidv4();
 
-    if (filePath.length)
-      await this.amazonS3Service.upload(filePath, userId, modelId);
+    try {
+      await this.amazonS3Service.uploadCustomModel({ ...data, customModelId });
 
-    console.log(filePath);
+      return 'Create custom model!';
+    } catch (err) {
+      throw new Error('Error save model');
+    }
+  }
 
-    console.log(data);
+  async getModelById(data: Omit<CustomModelProps, 'model'>): Promise<any> {
+    if (data.customModelId && data.userId && data.modelId) {
+      const model = await this.amazonS3Service.getCustomModelById(data);
+
+      return model;
+    }
   }
 }
