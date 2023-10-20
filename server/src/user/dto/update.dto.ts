@@ -8,3 +8,12 @@ export class updateDto {
   @IsString()
   readonly firstName: string;
 }
+
+export class updatePasswordDto {
+  @IsString()
+  @IsNotEmpty()
+  readonly oldPassword: string;
+  @IsString()
+  @IsNotEmpty()
+  readonly newPassword: string;
+}
