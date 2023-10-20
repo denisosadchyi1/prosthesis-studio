@@ -7,6 +7,7 @@ interface AuthInputProps extends IInput {
   defaultValue?: number | string;
   required?: boolean;
   id?: string;
+  disabled?: boolean;
   placeholder?: string;
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void;
 }
@@ -14,6 +15,8 @@ export const AuthInput: FC<AuthInputProps> = ({
   name,
   type,
   required,
+  defaultValue,
+  disabled,
   errors,
   id,
   placeholder,
@@ -33,7 +36,9 @@ export const AuthInput: FC<AuthInputProps> = ({
         <input
           id={id}
           type={type}
+          disabled={disabled}
           name={name}
+          defaultValue={defaultValue}
           autoComplete={name}
           onChange={onChange}
           placeholder={placeholder}

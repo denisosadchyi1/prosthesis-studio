@@ -1,6 +1,5 @@
-import "react-colorful/dist/index.css";
 import { useSelector } from "redux-root-state";
-
+import "react-colorful/dist/index.css";
 import { ToastNotification } from "common/components/ToastNotification";
 import { AuthContext } from "common/context/AuthContext";
 import { useRoutes } from "common/hooks/useRoutes";
@@ -31,8 +30,7 @@ function App() {
         }}
       >
         <div id="app-root">
-          <div className="h-screen">{routes}</div>
-          {/* <div className="bg-gray-900 px-7 h-screen">{routes}</div> */}
+          <div className="bg-gray-900 min-h-screen px-7 min-h-full overflow-auto">{routes}</div>
           <ToastNotification />
         </div>
       </AuthContext.Provider>

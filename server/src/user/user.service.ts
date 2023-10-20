@@ -1,7 +1,13 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 import { User, UserDocument } from '../auth/schema/user.schema';
+import * as bcrypt from 'bcryptjs';
+import { updatePasswordDto } from './dto/update.dto';
 
 interface UserData {
   firstName: string;
@@ -30,19 +36,13 @@ export class UserService {
   async updateUser(
     id: string,
     updateUserDto: Partial<User>,
-  ): Promise<UserData> {
-    const user = await this.userModel.findByIdAndUpdate(id, updateUserDto, {
+  ): Promise<{ message: string }> {
+    await this.userModel.findByIdAndUpdate(id, updateUserDto, {
       new: true,
     });
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-
     return {
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
+      message: 'Updated successfully',
     };
   }
 
@@ -54,5 +54,36 @@ export class UserService {
     }
 
     return deletedUser;
+  }
+
+  async updatePassword(
+    id: string,
+    updatePasswordBody: updatePasswordDto,
+  ): Promise<{ message: string }> {
+    const user = await this.userModel.findById(id);
+
+    const oldPasswordIsMatch = await bcrypt.compare(
+      updatePasswordBody.oldPassword,
+      user.password,
+    );
+
+    if (!oldPasswordIsMatch) {
+      throw new UnauthorizedException('Invalid password');
+    }
+
+    const hashNewPassword = await bcrypt.hash(
+      updatePasswordBody.newPassword,
+      10,
+    );
+
+    await this.userModel.findByIdAndUpdate(
+      id,
+      { password: hashNewPassword },
+      { new: true },
+    );
+
+    return {
+      message: 'Updated successfully',
+    };
   }
 }

@@ -12,7 +12,6 @@ export const Header = () => {
   const logoutHandler = (event) => {
     event.preventDefault();
     logout();
-    navigate(paths.loginPath);
   };
 
   // console.log(isAuthenticated, "isAuthenticated");

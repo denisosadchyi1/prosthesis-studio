@@ -1,160 +1,278 @@
-import React, { useContext, useEffect, useState } from "react";
-import { useHttp } from "common/hooks/http.hook";
+import { useEffect, useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
-import Input from "common/components/Input";
-import { SpinnerLoader } from "common/components/UI";
-import { SignInBtn } from "common/components/SignInBtn";
+import { schemaUpdatePassword, schemaUpdateUser } from "./validation";
 
-import { AuthContext } from "common/context/AuthContext";
-import { useAuth } from "common/hooks/auth.hook";
-import { schemaLogin } from "./validation";
-
-import UserIcon from "assets/icons/userIcon2.svg";
-import { ButtonWrapper } from "./styled";
-import colors from "static/colors";
-import {
-  AuthWrapper,
-  InputWrapper,
-  Form,
-  Title,
-  UserIconImg,
-  LoaderWrapper,
-} from "./styled";
-// import { updateUser, getUserById } from "./api";
 import { toast } from "react-toastify";
+import AuthInput from "common/components/Input/AuthInput";
+import { ModalEnum, useModal } from "common/hooks/useModal";
+import {
+  useGetUserQuery,
+  useUpdateUserMutation,
+  useDeleteUserMutation,
+  useUpdatePasswordMutation,
+  User,
+  UpdatePassword,
+} from "app/api/user.api";
+import { useAuth } from "common/hooks/auth.hook";
 
 export const Profile = () => {
-  const { userId } = useContext(AuthContext);
-  const { logout } = useAuth();
-  const { loading } = useHttp();
-  const [userData, setUserData] = useState<UserObj>();
+  const { userId, token, logout } = useAuth();
+  const [open, setOpen] = useState(false);
+  const { Modal } = useModal();
+  const { data, refetch } = useGetUserQuery({ id: userId, token });
+  const [updateUser] = useUpdateUserMutation();
+  const [deleteUser] = useDeleteUserMutation();
+  const [updatePassword] = useUpdatePasswordMutation();
 
   const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    setValue,
+    register: registerUpdateUser,
+    handleSubmit: handleSubmitUpdateUser,
+    formState: { errors: errorsUpdateUser },
+    reset,
   } = useForm({
     mode: "onChange",
-    resolver: yupResolver(schemaLogin),
+    resolver: yupResolver(schemaUpdateUser),
     defaultValues: {
-      email: userData?.email,
-      firstName: userData?.firstName,
-      lastName: userData?.lastName,
-      password: userData?.password,
+      email: data?.email,
+      firstName: data?.firstName,
+      lastName: data?.lastName,
     },
   });
 
-  const handleGetUserById = () => {
-    // getUserById(userId)
-    //   .then(({ data: { firstName, lastName, email, password } }) => {
-    //     setUserData({ firstName, lastName, email, password });
-    //   })
-    //   .catch((error) => {
-    //     console.log(error);
-    //     logout();
-    //   });
-  };
-
-  const handleUpdateUser = ({
-    firstName,
-    lastName,
-    email = null,
-    password,
-  }: UserObj) => {
-    const userObj: UserObj = { firstName, lastName, email, password };
-
-    //   updateUser(userId, userObj)
-    //     .then(() => {
-    //       toast.success("User update successfully");
-    //     })
-    //     .catch(() => {
-    //       console.log("ERROR");
-    //     });
-  };
-
-  // useEffect(() => {
-  //   handleGetUserById();
-  // }, []); //eslint-disable-line
+  const {
+    register: registerUpdatePassword,
+    handleSubmit: handleSubmitUpdatePassword,
+    formState: { errors: errorsUpdatePassword },
+  } = useForm({
+    mode: "onChange",
+    resolver: yupResolver(schemaUpdatePassword),
+    defaultValues: {
+      oldPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    },
+  });
 
   useEffect(() => {
-    if (userData) {
-      Object.entries(userData).forEach(([key, value]) => {
-        setValue(key as keyof UserObj, value);
-      });
+    reset(data);
+  }, [data, reset]);
+
+  const handleUpdateUser = async ({
+    firstName,
+    lastName,
+  }: Omit<User, "email">) => {
+    try {
+      if (data.firstName !== firstName || data.lastName !== lastName) {
+        const { message } = await updateUser({
+          id: userId,
+          token,
+          newUser: { firstName, lastName },
+        }).unwrap();
+
+        refetch();
+        toast.success(message);
+      }
+    } catch (err) {
+      toast.error(err.data.message);
     }
-  }, [userData]); //eslint-disable-line
+  };
+
+  const handleUpdatePassword = async ({
+    newPassword,
+    oldPassword,
+  }: UpdatePassword) => {
+    try {
+      const { message } = await updatePassword({
+        id: userId,
+        token,
+        newPassword,
+        oldPassword,
+      }).unwrap();
+      toast.success(message);
+    } catch (err) {
+      toast.error(err.data.message);
+    }
+  };
+
+  const handleDeleteUser = async () => {
+    try {
+      const { message } = await deleteUser({
+        id: userId,
+        token,
+      }).unwrap();
+
+      logout();
+      toast.success(message);
+    } catch (err) {
+      toast.error(err.data.message);
+    }
+  };
 
   return (
     <>
-      {userData ? (
-        <AuthWrapper>
-          <Title>User Profile</Title>
-          <>
-            <UserIconImg src={UserIcon} />
-            <Form onSubmit={handleSubmit(handleUpdateUser)}>
-              <InputWrapper>
-                <Input
-                  label="Enter your email"
+      <div className="divide-y divide-white/5">
+        <div className="grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-4 py-16 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div>
+            <h2 className="text-base font-semibold leading-7 text-white">
+              Personal Information
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-gray-400">
+              Use a permanent address where you can receive mail.
+            </p>
+          </div>
+
+          <Modal
+            type={ModalEnum.DELETE}
+            open={open}
+            onClose={() => setOpen(false)}
+            acceptFn={handleDeleteUser}
+            confirmText="
+Are you sure you want to delete your account? All
+of your data will be permanently removed from our
+servers forever. This action cannot be undone."
+          />
+
+          <form
+            className="md:col-span-2"
+            onSubmit={handleSubmitUpdateUser(handleUpdateUser)}
+          >
+            <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
+              <div className="sm:col-span-3">
+                <AuthInput
+                  id="first-name"
+                  type="text"
+                  name="firstName"
+                  register={registerUpdateUser}
+                  label={"First name"}
+                  errors={errorsUpdateUser}
+                />
+              </div>
+              <div className="sm:col-span-3">
+                <AuthInput
+                  id="last-name"
+                  type="text"
+                  name="lastName"
+                  register={registerUpdateUser}
+                  errors={errorsUpdateUser}
+                  label={"Last name"}
+                />
+              </div>
+              <div className="col-span-full">
+                <AuthInput
                   id="email"
                   name="email"
-                  type="text"
-                  labelForInput="email"
-                  $padding="small"
-                  register={register}
-                  errors={errors}
+                  type="email"
+                  errors={errorsUpdateUser}
+                  register={registerUpdateUser}
+                  disabled={true}
+                  label={"Email address"}
                 />
-                <Input
-                  label="Enter your first name"
-                  id="firstName"
-                  name="firstName"
-                  type="text"
-                  labelForInput="First name"
-                  $padding="small"
-                  register={register}
-                  errors={errors}
-                />
-                <Input
-                  label="Enter your last name"
-                  id="lastName"
-                  name="lastName"
-                  type="text"
-                  labelForInput="Last name"
-                  $padding="small"
-                  register={register}
-                  errors={errors}
-                />
-                <Input
-                  label="Enter your password"
-                  id="password"
-                  name="password"
+              </div>
+            </div>
+
+            <div className="mt-8 flex">
+              <button
+                type="submit"
+                disabled={
+                  !!errorsUpdateUser.email ||
+                  !!errorsUpdateUser.firstName ||
+                  !!errorsUpdateUser.lastName
+                }
+                className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              >
+                Save
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div className="grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-4 py-16 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div>
+            <h2 className="text-base font-semibold leading-7 text-white">
+              Change password
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-gray-400">
+              Update your password associated with your account.
+            </p>
+          </div>
+
+          <form
+            className="md:col-span-2"
+            onSubmit={handleSubmitUpdatePassword(handleUpdatePassword)}
+          >
+            <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
+              <div className="col-span-full">
+                <AuthInput
+                  id="oldPassword"
+                  name="oldPassword"
                   type="password"
-                  labelForInput="Password"
-                  $padding="small"
-                  register={register}
-                  errors={errors}
+                  errors={errorsUpdatePassword}
+                  register={registerUpdatePassword}
+                  label={"Old password"}
                 />
-              </InputWrapper>
-              <ButtonWrapper>
-                <SignInBtn
-                  minWidth="220px"
-                  text="Update User"
-                  disabled={loading}
-                  type="submit"
-                  $bgColor={colors.orange}
-                  $color={colors.white}
+              </div>
+              <div className="col-span-full">
+                <AuthInput
+                  id="newPassword"
+                  name="newPassword"
+                  type="password"
+                  register={registerUpdatePassword}
+                  errors={errorsUpdatePassword}
+                  label={"New password"}
                 />
-              </ButtonWrapper>
-            </Form>
-          </>
-        </AuthWrapper>
-      ) : (
-        <LoaderWrapper>
-          <SpinnerLoader />
-        </LoaderWrapper>
-      )}
+              </div>
+              <div className="col-span-full">
+                <AuthInput
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  errors={errorsUpdatePassword}
+                  register={registerUpdatePassword}
+                  label={"Confirm password"}
+                />
+              </div>
+            </div>
+
+            <div className="mt-8 flex">
+              <button
+                type="submit"
+                disabled={
+                  !!errorsUpdatePassword.newPassword ||
+                  !!errorsUpdatePassword.oldPassword ||
+                  !!errorsUpdatePassword.confirmPassword
+                }
+                className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+              >
+                Save
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div className="grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-4 py-16 sm:px-6 md:grid-cols-3 lg:px-8">
+          <div>
+            <h2 className="text-base font-semibold leading-7 text-white">
+              Delete account
+            </h2>
+            <p className="mt-1 text-sm leading-6 text-gray-400">
+              No longer want to use our service? You can delete your account
+              here. This action is not reversible. All information related to
+              this account will be deleted permanently.
+            </p>
+          </div>
+
+          <div className="flex items-start md:col-span-2">
+            <button
+              onClick={() => setOpen(true)}
+              className="rounded-md bg-red-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-400"
+            >
+              Yes, delete my account
+            </button>
+          </div>
+        </div>
+      </div>
     </>
   );
 };

@@ -9,8 +9,8 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { UserService } from './user.service';
-import { updateDto } from './dto/update.dto';
-@Controller('api/users')
+import { updateDto, updatePasswordDto } from './dto/update.dto';
+@Controller('api/user')
 export class UserController {
   constructor(private userService: UserService) {}
 
@@ -26,14 +26,28 @@ export class UserController {
     @Param('id') id: string,
     @Res() res: Response,
   ) {
-    const user = await this.userService.updateUser(id, updateUserDto);
+    const message = await this.userService.updateUser(id, updateUserDto);
 
-    res.json(user);
+    res.json(message);
   }
   @Delete('/:id')
   async deleteUser(@Param('id') id: string, @Res() res: Response) {
     await this.userService.deleteUser(id);
 
     res.json({ message: 'User deleted successfully' });
+  }
+
+  @Patch('password/:id')
+  async updateUserPassword(
+    @Body() updatePasswordBody: updatePasswordDto,
+    @Param('id') id: string,
+    @Res() res: Response,
+  ) {
+    const message = await this.userService.updatePassword(
+      id,
+      updatePasswordBody,
+    );
+
+    res.json(message);
   }
 }
