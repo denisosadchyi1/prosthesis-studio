@@ -2,16 +2,18 @@ import { useEffect, useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm } from "react-hook-form";
 
-import { schemaLogin } from "./validation";
+import { schemaUpdatePassword, schemaUpdateUser } from "./validation";
 
 import { toast } from "react-toastify";
 import AuthInput from "common/components/Input/AuthInput";
 import { ModalEnum, useModal } from "common/hooks/useModal";
 import {
-  UpdateUser,
   useGetUserQuery,
   useUpdateUserMutation,
   useDeleteUserMutation,
+  useUpdatePasswordMutation,
+  User,
+  UpdatePassword,
 } from "app/api/user.api";
 import { useAuth } from "common/hooks/auth.hook";
 
@@ -22,19 +24,34 @@ export const Profile = () => {
   const { data, refetch } = useGetUserQuery({ id: userId, token });
   const [updateUser] = useUpdateUserMutation();
   const [deleteUser] = useDeleteUserMutation();
+  const [updatePassword] = useUpdatePasswordMutation();
 
   const {
-    register,
-    handleSubmit,
-    formState: { errors },
+    register: registerUpdateUser,
+    handleSubmit: handleSubmitUpdateUser,
+    formState: { errors: errorsUpdateUser },
     reset,
   } = useForm({
     mode: "onChange",
-    resolver: yupResolver(schemaLogin),
+    resolver: yupResolver(schemaUpdateUser),
     defaultValues: {
       email: data?.email,
       firstName: data?.firstName,
       lastName: data?.lastName,
+    },
+  });
+
+  const {
+    register: registerUpdatePassword,
+    handleSubmit: handleSubmitUpdatePassword,
+    formState: { errors: errorsUpdatePassword },
+  } = useForm({
+    mode: "onChange",
+    resolver: yupResolver(schemaUpdatePassword),
+    defaultValues: {
+      oldPassword: "",
+      newPassword: "",
+      confirmPassword: "",
     },
   });
 
@@ -45,7 +62,7 @@ export const Profile = () => {
   const handleUpdateUser = async ({
     firstName,
     lastName,
-  }: Omit<UpdateUser, "email">) => {
+  }: Omit<User, "email">) => {
     try {
       if (data.firstName !== firstName || data.lastName !== lastName) {
         const { message } = await updateUser({
@@ -57,6 +74,23 @@ export const Profile = () => {
         refetch();
         toast.success(message);
       }
+    } catch (err) {
+      toast.error(err.data.message);
+    }
+  };
+
+  const handleUpdatePassword = async ({
+    newPassword,
+    oldPassword,
+  }: UpdatePassword) => {
+    try {
+      const { message } = await updatePassword({
+        id: userId,
+        token,
+        newPassword,
+        oldPassword,
+      }).unwrap();
+      toast.success(message);
     } catch (err) {
       toast.error(err.data.message);
     }
@@ -102,7 +136,7 @@ servers forever. This action cannot be undone."
 
           <form
             className="md:col-span-2"
-            onSubmit={handleSubmit(handleUpdateUser)}
+            onSubmit={handleSubmitUpdateUser(handleUpdateUser)}
           >
             <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
               <div className="sm:col-span-3">
@@ -110,9 +144,9 @@ servers forever. This action cannot be undone."
                   id="first-name"
                   type="text"
                   name="firstName"
-                  register={register}
+                  register={registerUpdateUser}
                   label={"First name"}
-                  errors={errors}
+                  errors={errorsUpdateUser}
                 />
               </div>
               <div className="sm:col-span-3">
@@ -120,8 +154,8 @@ servers forever. This action cannot be undone."
                   id="last-name"
                   type="text"
                   name="lastName"
-                  register={register}
-                  errors={errors}
+                  register={registerUpdateUser}
+                  errors={errorsUpdateUser}
                   label={"Last name"}
                 />
               </div>
@@ -130,8 +164,8 @@ servers forever. This action cannot be undone."
                   id="email"
                   name="email"
                   type="email"
-                  errors={errors}
-                  register={register}
+                  errors={errorsUpdateUser}
+                  register={registerUpdateUser}
                   disabled={true}
                   label={"Email address"}
                 />
@@ -142,7 +176,9 @@ servers forever. This action cannot be undone."
               <button
                 type="submit"
                 disabled={
-                  !!errors.email || !!errors.firstName || !!errors.lastName
+                  !!errorsUpdateUser.email ||
+                  !!errorsUpdateUser.firstName ||
+                  !!errorsUpdateUser.lastName
                 }
                 className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               >
@@ -162,23 +198,38 @@ servers forever. This action cannot be undone."
             </p>
           </div>
 
-          <form className="md:col-span-2">
+          <form
+            className="md:col-span-2"
+            onSubmit={handleSubmitUpdatePassword(handleUpdatePassword)}
+          >
             <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:max-w-xl sm:grid-cols-6">
               <div className="col-span-full">
                 <AuthInput
-                  id="new-password"
-                  name="new_password"
+                  id="oldPassword"
+                  name="oldPassword"
                   type="password"
-                  register={register}
+                  errors={errorsUpdatePassword}
+                  register={registerUpdatePassword}
+                  label={"Old password"}
+                />
+              </div>
+              <div className="col-span-full">
+                <AuthInput
+                  id="newPassword"
+                  name="newPassword"
+                  type="password"
+                  register={registerUpdatePassword}
+                  errors={errorsUpdatePassword}
                   label={"New password"}
                 />
               </div>
               <div className="col-span-full">
                 <AuthInput
-                  id="confirm-password"
-                  name="confirm_password"
+                  id="confirmPassword"
+                  name="confirmPassword"
                   type="password"
-                  register={register}
+                  errors={errorsUpdatePassword}
+                  register={registerUpdatePassword}
                   label={"Confirm password"}
                 />
               </div>
@@ -187,6 +238,11 @@ servers forever. This action cannot be undone."
             <div className="mt-8 flex">
               <button
                 type="submit"
+                disabled={
+                  !!errorsUpdatePassword.newPassword ||
+                  !!errorsUpdatePassword.oldPassword ||
+                  !!errorsUpdatePassword.confirmPassword
+                }
                 className="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
               >
                 Save
