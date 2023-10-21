@@ -1,9 +1,8 @@
 import { useContext } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-
 import { AuthContext } from "common/context/AuthContext";
-
 import { headerNavLinks, paths } from "common/routes/routes";
+import { ReactComponent as Logo } from "../../../assets/icons/blu-ray-3d.svg";
 
 export const Header = () => {
   const { logout, isAuthenticated } = useContext(AuthContext);
@@ -14,16 +13,15 @@ export const Header = () => {
     logout();
   };
 
-  // console.log(isAuthenticated, "isAuthenticated");
 
   return (
-    <header className="flex items-center py-5 bg-gray-900 justify-between">
+    <header className="flex items-center pb-5 pt-3 bg-gray-900 justify-between">
       <div>
         <NavLink
           to={paths.homePath}
           className="text-sky-500 text-lg font-semibold"
         >
-          LOGO
+          <Logo className="h-16 w-16" />
         </NavLink>
       </div>
 

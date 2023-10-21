@@ -4,11 +4,17 @@ import { HexColorPicker } from "react-colorful";
 import { XMarkIcon } from "@heroicons/react/24/solid";
 import { useSnapshot } from "valtio";
 
-import state from "../../../features/prothesisArm/store";
+// import state from "../../../features/prothesisArm/store";
 
-const ColorPicker = () => {
-  const snap = useSnapshot(state);
-  const [currentObject, setCurrentObject] = useState();
+type Props = {
+  snap: any;
+  state: any;
+};
+
+const ColorPicker = ({ snap, state }: Props) => {
+  console.log(snap, "snap");
+  // const snap = useSnapshot(state);
+  const [currentObject, setCurrentObject] = useState(snap.currentObject);
 
   const handleClose = () => {
     state.isOpenColorPicker = false;
@@ -16,7 +22,7 @@ const ColorPicker = () => {
 
   useEffect(() => {
     setCurrentObject(snap.currentObject);
-  }, [snap.currentObject]);
+  }, [snap.currentObject, snap]);
 
   return (
     // <div className="absolute left-full ml-3">
@@ -28,9 +34,10 @@ const ColorPicker = () => {
     //   />
     // </div>
     <div className="absolute right-[300px] top-[150px] ml-3 bg-slate-600">
-      <div className="flex items-end">
+      <div className="flex items-end w-full bg-gray-700">
         <button
-          className="bg-orange-400 ml-auto flex items-center px-2 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-orange-300"
+          type="button"
+          className="flex items-center rounded-md ml-auto bg-white/10 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-white/20"
           onClick={handleClose}
         >
           <span className="mr-1">Close</span>
@@ -43,18 +50,10 @@ const ColorPicker = () => {
             className="picker"
             color={snap.color}
             onChange={(color) => {
-              console.log(currentObject, "____snap.currentObject____");
               state.colors[currentObject] = color;
               state.color = color;
             }}
           />
-          {/* <div className="mt-7">
-      <HexColorPicker
-        className="picker"
-        color={snap.items[snap.current]}
-        onChange={(color) => (materialState.items[snapMaterial.current] = color)}
-      />
-    </div> */}
           <h1 className="text-slate-100 text-center font-bold">{snap.color}</h1>
         </div>
       </div>

@@ -30,12 +30,12 @@ input.yellow-input {
 } 
 
 ::-webkit-scrollbar-track { 
-  background: rgb(0, 15, 56); 
+  background: rgba(1, 17, 59, 0.37); 
   border-radius: 5px; 
 }
 
 ::-webkit-scrollbar-thumb { 
-  background: rgb(132, 167, 184); 
+  background: rgb(32, 62, 77); 
   border-radius: 5px;
   height: 20px;
 } 
