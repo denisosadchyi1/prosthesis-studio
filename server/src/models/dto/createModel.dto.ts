@@ -5,6 +5,8 @@ export class CreateModelDto {
   readonly userId: string;
   @IsNotEmpty()
   readonly modelId: string;
+  // @IsNotEmpty()
+  // readonly icon: string;
   @IsNotEmpty()
   readonly model: any;
 }
