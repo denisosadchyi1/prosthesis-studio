@@ -8,7 +8,7 @@ import { textures } from "../../../common/components/MaterialsPicker/MaterialsPi
 const Leg = (props) => {
   const ref = useRef();
   const snap = useSnapshot(state);
-  const { nodes } = useGLTF("/leg_prosthesis.glb");
+  const { nodes } = useGLTF("/models/leg_prosthesis.glb");
 
   textures.forEach((item) => {
     // eslint-disable-next-line

@@ -37,10 +37,43 @@ const metal1TextureProps = {
 };
 
 const metal2TextureProps = {
-  // map: "/textures/metal2/MetalPlates006_2K-JPG_Color.jpg",
   normalMap: "/textures/metal2/MetalPlates006_2K-JPG_NormalGL.jpg",
   roughnessMap: "/textures/metal2/MetalPlates006_2K-JPG_Roughness.jpg",
   aoMap: "/textures/metal2/MetalPlates006_2K-JPG_Metalness.jpg",
+};
+
+const metal3TextureProps = {
+  // map: "/textures/metal2/MetalPlates006_2K-JPG_Color.jpg",
+  normalMap: "/textures/metal4/Metal036_2K-JPG_NormalGL.jpg",
+  roughnessMap: "/textures/metal4/Metal036_2K-JPG_Roughness.jpg",
+  aoMap: "/textures/metal4/Metal036_2K-JPG_Displacement.jpg",
+};
+
+const metal4TextureProps = {
+  // map: "/textures/metal2/MetalPlates006_2K-JPG_Color.jpg",
+  normalMap: "/textures/metal5/Metal042A_2K-JPG_NormalGL.jpg",
+  roughnessMap: "/textures/metal5/Metal042A_2K-JPG_Roughness.jpg",
+  aoMap: "/textures/metal5/Metal042A_2K-JPG_Displacement.jpg",
+};
+
+const metal5TextureProps = {
+  // map: "/textures/metal2/MetalPlates006_2K-JPG_Color.jpg",
+  normalMap: "/textures/metal6/Metal035_2K-JPG_NormalGL.jpg",
+  roughnessMap: "/textures/metal6/Metal035_2K-JPG_Roughness.jpg",
+  aoMap: "/textures/metal6/Metal035_2K-JPG_Displacement.jpg",
+};
+
+const metal6TextureProps = {
+  // map: "/textures/metal2/MetalPlates006_2K-JPG_Color.jpg",
+  normalMap: "/textures/metal7/Metal027_2K-JPG_NormalGL.jpg",
+  roughnessMap: "/textures/metal7/Metal027_2K-JPG_Roughness.jpg",
+  aoMap: "/textures/metal7/Metal027_2K-JPG_Displacement.jpg",
+};
+const metal7TextureProps = {
+  // map: "/textures/metal2/MetalPlates006_2K-JPG_Color.jpg",
+  normalMap: "/textures/metal8/SheetMetal001_2K-JPG_NormalGL.jpg",
+  roughnessMap: "/textures/metal8/SheetMetal001_2K-JPG_Roughness.jpg",
+  aoMap: "/textures/metal8/SheetMetal001_2K-JPG_Displacement.jpg",
 };
 
 const woodTextureProps = {
@@ -69,6 +102,11 @@ export const textures = [
   fabricTextureProps,
   metal1TextureProps,
   metal2TextureProps,
+  metal3TextureProps,
+  metal4TextureProps,
+  metal5TextureProps,
+  metal6TextureProps,
+  metal7TextureProps,
   woodTextureProps,
   marbleTextureProps,
   plasticTextureProps,
@@ -85,6 +123,16 @@ const MaterialsPicker = ({ listOfMaterial, snap, state }: Props) => {
         return metal1TextureProps;
       case "metal2":
         return metal2TextureProps;
+      case "metal3":
+        return metal3TextureProps;
+      case "metal4":
+        return metal4TextureProps;
+      case "metal5":
+        return metal5TextureProps;
+      case "metal6":
+        return metal6TextureProps;
+      case "metal7":
+        return metal7TextureProps;
       case "wood":
         return woodTextureProps;
       case "marble":
