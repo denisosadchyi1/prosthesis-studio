@@ -2,7 +2,7 @@ import { ChangeEvent, FC } from "react";
 
 interface AuthInputProps extends IInput {
   name: string;
-  label: string;
+  label?: string;
   type: string;
   defaultValue?: number | string;
   required?: boolean;
@@ -26,12 +26,14 @@ export const AuthInput: FC<AuthInputProps> = ({
 }) => {
   return (
     <div>
-      <label
-        htmlFor={id}
-        className="block text-sm font-medium leading-6 text-white text-left"
-      >
-        {label}
-      </label>
+      {label && (
+        <label
+          htmlFor={id}
+          className="block text-sm font-medium leading-6 text-white text-left"
+        >
+          {label}
+        </label>
+      )}
       <div className="mt-1">
         <input
           id={id}
@@ -43,7 +45,7 @@ export const AuthInput: FC<AuthInputProps> = ({
           onChange={onChange}
           placeholder={placeholder}
           required={required}
-          className="block px-2 w-full rounded-md border-0 bg-white/5 py-1.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6"
+          className="block px-2 w-full rounded-md border bg-white/5 py-1.5 text-slate-400 shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6"
           {...register(name)}
         />
       </div>

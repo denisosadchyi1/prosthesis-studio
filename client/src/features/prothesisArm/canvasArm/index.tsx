@@ -13,6 +13,8 @@ import { MaterialPickerWrapper } from "pages/TestPage/styled";
 import { useCreateModelMutation } from "app/api/model.api";
 import { useAuth } from "common/hooks/auth.hook";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
+import { toast } from "react-toastify";
+import { CreateModelBtn } from "common/components/CreateModelBtn";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
@@ -22,19 +24,26 @@ const CanvasModel = () => {
 
   console.log(params, "para,s");
 
-  const downloadCanvasToImage = () => {
+  const downloadCanvasToImage = async (name: string) => {
     const canvas = document.querySelector("canvas");
     const dataURL = canvas.toDataURL("image/jpeg", 0.75);
-    save({
-      modelId: snap.id,
-      icon: dataURL,
-      userId,
-      name: "My Model1",
-      model: {
-        prothesisMaterials: snap.prothesisMaterials,
-        colors: snap.colors,
-      },
-    });
+    console.log(dataURL, "dataURL");
+    try {
+      await save({
+        modelId: snap.id,
+        icon: dataURL,
+        userId,
+        name,
+        model: {
+          prothesisMaterials: snap.prothesisMaterials,
+          colors: snap.colors,
+        },
+      });
+
+      toast.success(`Model was created! Name of model ${name}`);
+    } catch (err) {
+      toast.error(err.data.message);
+    }
   };
 
   const isMyModelsPage = !params.customModelId;
@@ -67,16 +76,8 @@ const CanvasModel = () => {
           <MaterialsPicker state={state} snap={snap} />
         </MaterialPickerWrapper>
       )}
-      {snap.isOpenColorPicker && isMyModelsPage && (
-        <ColorPicker state={state} snap={snap} />
-      )}
-      {isMyModelsPage && (
-        <div className="absolute top-0 right-0">
-          <button onClick={downloadCanvasToImage} className="p-5 text-lg">
-            <ArrowDownTrayIcon className="h-10 w-10 text-white" />
-          </button>
-        </div>
-      )}
+      {snap.isOpenColorPicker && <ColorPicker state={state} snap={snap} />}
+      <CreateModelBtn handleCreate={downloadCanvasToImage} />
     </div>
   );
 };
