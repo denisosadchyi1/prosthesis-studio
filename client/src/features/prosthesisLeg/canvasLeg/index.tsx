@@ -11,27 +11,34 @@ import SpinningLoader from "common/components/SpinningLoader/SpinningLoader";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
 import { useCreateModelMutation } from "app/api/model.api";
 import { useAuth } from "common/hooks/auth.hook";
+import { CreateModelBtn } from "common/components/CreateModelBtn";
+import { toast } from "react-toastify";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
   const [save] = useCreateModelMutation();
   const { userId } = useAuth();
 
-  const downloadCanvasToImage = () => {
+  const downloadCanvasToImage = async (name: string) => {
     const canvas = document.querySelector("canvas");
     const dataURL = canvas.toDataURL("image/jpeg", 0.75);
     console.log(dataURL, "dataURL");
+    try {
+      await save({
+        modelId: snap.id,
+        icon: dataURL,
+        userId,
+        name,
+        model: {
+          prothesisMaterials: snap.prothesisMaterials,
+          colors: snap.colors,
+        },
+      });
 
-    save({
-      modelId: snap.id,
-      icon: dataURL,
-      userId,
-      name: "My Model1",
-      model: {
-        prothesisMaterials: snap.prothesisMaterials,
-        colors: snap.colors,
-      },
-    });
+      toast.success(`Model was created! Name of model ${name}`);
+    } catch (err) {
+      toast.error(err.data.message);
+    }
   };
 
   return (
@@ -63,11 +70,7 @@ const CanvasModel = () => {
         </MaterialPickerWrapper>
       )}
       {snap.isOpenColorPicker && <ColorPicker state={state} snap={snap} />}
-      <div className="absolute top-0 right-0">
-        <button onClick={downloadCanvasToImage} className="p-5 text-lg">
-          <ArrowDownTrayIcon className="h-10 w-10 text-white" />
-        </button>
-      </div>
+      <CreateModelBtn handleCreate={downloadCanvasToImage} />
     </>
   );
 };

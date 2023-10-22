@@ -33,7 +33,7 @@ const images = [
 export const Gallery = ({ modelsIcon = images, handleDelete }: Props) => {
   console.log(modelsIcon, "modelsIcon");
   return (
-    <div className="w-80 flex flex-col overflow-y-auto p-2">
+    <div className="max-w-xs w-full flex flex-col overflow-y-auto p-2">
       <div className="py-2">
         <Input className="w-full" />
       </div>

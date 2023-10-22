@@ -1,9 +1,9 @@
 import { Fragment } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
-
 export enum ModalEnum {
   DELETE = "delete",
+  CONFIRM = "confirm",
 }
 
 const DeleteModal = ({ confirmText, acceptFn, onClose }) => {
@@ -63,6 +63,7 @@ export const useModal = () => {
               confirmText={confirmText}
             />
           );
+
         default:
           return <></>;
       }

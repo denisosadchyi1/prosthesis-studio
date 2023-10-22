@@ -32,11 +32,12 @@ export const GalleryCard = ({
   const path = generatePath();
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden relative">
       <NavLink to={path}>
         <div className="flex flex-col items-center aspect-h-1 aspect-w-1 rounded-lg bg-gray-700 group-hover:opacity-75">
           {handleDelete && (
             <button
+              className="absolute z-50 top-1.5 right-2.5 text-red-700"
               onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
                 event.preventDefault();
 
