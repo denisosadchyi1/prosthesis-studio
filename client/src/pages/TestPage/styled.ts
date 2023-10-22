@@ -24,7 +24,7 @@ export const PickerWrapper = styled.div`
 
 export const MaterialPickerWrapper = styled.div`
   position: absolute;
-  top: 150px;
+  top: 0px;
   left: 500px;
   bottom: 0;
 `;

@@ -1,4 +1,5 @@
 // import LegProthesis from "pages/TestPage/TestPage";
+import { ProsthesisLeg } from "features/prosthesisLeg/ProsthesisLeg";
 import ProthesisArm from "features/prothesisArm/ProthesisArm";
 import TestPage from "pages/TestPage/TestPage";
 // import LegProthesis from "pages/ProthesisPageTest/ProthesisPage";
@@ -12,7 +13,7 @@ enum ProthesisPath {
 const getProthesis = (path: string) => {
   switch (path) {
     case ProthesisPath.leg:
-      return <TestPage />;
+      return <ProsthesisLeg />;
     case ProthesisPath.arm:
       return <ProthesisArm />;
     default:
