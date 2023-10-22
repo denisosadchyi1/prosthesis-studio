@@ -57,7 +57,7 @@ function Shoe() {
   //   useGLTF("shoe-draco.glb");
   // const { nodes: shoeNodes, materials: shoeMaterials } =
   //   useGLTF("shoe-draco.glb");
-  const { nodes, materials } = useGLTF("/leg_prosthesis.glb");
+  const { nodes, materials } = useGLTF("/models/leg_prosthesis.glb");
   // const { nodes, materials } = useGLTF("leg_prosthesis.glb");
   console.log(nodes, materials, "material");
   // console.log(nodes);
@@ -221,7 +221,7 @@ function Picker() {
 }
 
 export default function TestPage() {
-  useGLTF.preload("leg_prosthesis.glb");
+  useGLTF.preload("/models/leg_prosthesis.glb");
   // useGLTF.preload("shoe-draco.glb");
   return (
     // <div className="absolute z-30 top-0 w-[700px] h-[700px]">
@@ -247,7 +247,7 @@ export default function TestPage() {
           />
           <Suspense fallback={`Loading....`}>
             <Shoe />
-            <Environment files="royal_esplanade_1k.hdr" />
+            <Environment files="/models/royal_esplanade_1k.hdr" />
             <ContactShadows
               rotation-x={Math.PI / 2}
               position={[0, -0.8, 0]}
