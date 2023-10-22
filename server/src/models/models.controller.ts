@@ -29,4 +29,10 @@ export class ModelsController {
 
     res.json(model);
   }
+  @Get('/:userId')
+  async getUserModels(@Param('userId') userId: string, @Res() res: Response) {
+    const models = await this.modelsService.getAllUserModels(userId);
+
+    res.json(models);
+  }
 }

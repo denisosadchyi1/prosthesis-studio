@@ -23,7 +23,7 @@
     "dev": "concurrently \"npm run server\" \"npm run client\""
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.431.0",
+    "@aws-sdk/client-s3": "^3.433.0",
     "@aws-sdk/s3-request-presigner": "^3.431.0",
     "@nestjs/common": "^10.0.0",
     "@nestjs/config": "^3.1.1",

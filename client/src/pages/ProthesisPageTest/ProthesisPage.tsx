@@ -347,7 +347,7 @@ function Picker() {
 }
 
 export default function ProthesisPage() {
-  useGLTF.preload("leg_prosthesis.glb");
+  useGLTF.preload("/models/leg_prosthesis.glb");
   // useGLTF.preload("shoe-draco.glb");
   return (
     <>
@@ -371,7 +371,7 @@ export default function ProthesisPage() {
           />
           <Suspense fallback={`Loading....`}>
             <Prothesis />
-            <Environment files="royal_esplanade_1k.hdr" />
+            <Environment files="/models/royal_esplanade_1k.hdr" />
             <ContactShadows
               rotation-x={Math.PI / 2}
               position={[0, -0.8, 0]}
