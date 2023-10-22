@@ -1,17 +1,5 @@
 import appApi from "./index";
 
-export interface SignUpRequest {
-  email: string;
-  password: string;
-  firstName: string;
-  lastName: string;
-}
-
-export interface SignInRequest {
-  email: string;
-  password: string;
-}
-
 type GetModelProps = {
   userId: string;
   modelId: string;

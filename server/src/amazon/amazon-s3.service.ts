@@ -4,8 +4,10 @@ import {
   S3Client,
   PutObjectCommand,
   GetObjectCommand,
+  DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { CustomModelProps } from 'src/models/models.service';
+import { DeleteModelDto } from 'src/models/dto/createModel.dto';
 
 const expirationDate = new Date();
 expirationDate.setFullYear(expirationDate.getFullYear() + 1);
@@ -45,6 +47,20 @@ export class AmazonS3Service {
       return JSON.parse(model);
     } catch (err) {
       throw new Error('Error get custom model S3');
+    }
+  }
+
+  async deleteModelFile(data: DeleteModelDto) {
+    const deleteObjectCommand = new DeleteObjectCommand({
+      Bucket: 'mern-app-test',
+      Key: `${data.userId}/${data.modelId}/${data.customModelId}.json`,
+    });
+    try {
+      await this.s3Client.send(deleteObjectCommand);
+
+      return 'Model was deleted!';
+    } catch (err) {
+      throw new Error('Error delete custom model S3');
     }
   }
 }

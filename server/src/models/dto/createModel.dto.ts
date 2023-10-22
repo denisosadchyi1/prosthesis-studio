@@ -12,3 +12,12 @@ export class CreateModelDto {
   @IsNotEmpty()
   readonly model: any;
 }
+
+export class DeleteModelDto {
+  @IsNotEmpty()
+  readonly userId: string;
+  @IsNotEmpty()
+  readonly modelId: string;
+  @IsNotEmpty()
+  readonly customModelId: string;
+}
