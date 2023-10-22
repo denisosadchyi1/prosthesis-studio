@@ -59,4 +59,15 @@ export class ModelsService {
       throw new Error('Error find model');
     }
   }
+
+  async deleteModel(data: Omit<CustomModelProps, 'model'>): Promise<any> {
+    if (data.customModelId && data.userId && data.modelId) {
+      await this.customModel.findByIdAndRemove(data.customModelId);
+      const res = await this.amazonS3Service.deleteModelFile(data);
+
+      return res;
+    }
+
+    return 'Error model delete!';
+  }
 }
