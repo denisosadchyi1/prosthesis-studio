@@ -12,17 +12,19 @@ import { Suspense, useRef } from "react";
 import { MaterialPickerWrapper } from "pages/TestPage/styled";
 import { useCreateModelMutation } from "app/api/model.api";
 import { useAuth } from "common/hooks/auth.hook";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
   const [save] = useCreateModelMutation();
   const { userId } = useAuth();
+  const params = useParams();
+
+  console.log(params, "para,s");
 
   const downloadCanvasToImage = () => {
     const canvas = document.querySelector("canvas");
     const dataURL = canvas.toDataURL("image/jpeg", 0.75);
-    console.log(dataURL, "dataURL");
-
     save({
       modelId: snap.id,
       icon: dataURL,
@@ -33,28 +35,23 @@ const CanvasModel = () => {
         colors: snap.colors,
       },
     });
-
-    // const link = document.createElement("a");
-
-    // link.href = dataURL;
-    // link.download = "canvas.png";
-    // document.body.appendChild(link);
-    // link.click();
-    // document.body.removeChild(link);
   };
 
+  const isMyModelsPage = !params.customModelId;
+
   return (
-    <>
+    <div className="w-[1453.16px] h-[860px] bg-gray-900">
       <Canvas
         shadows
-        camera={{ position: [10, 100, 100], fov: 110 }}
+        camera={{ position: [10, 100, 100], fov: 117 }}
         gl={{ preserveDrawingBuffer: true }}
-        className="w-full max-w-full !h-auto transition-all ease-in my-20"
+        color="#111827"
+        className="w-full max-w-full h-full transition-all ease-in my-20 bg-gray-900"
       >
         <ambientLight intensity={0.5} />
         <Environment preset="city" />
         {/* <Suspense fallback={null}> */}
-        <Center position={[0, 30, 0]}>
+        <Center position={[0, 50, 0]}>
           <Arm />
           <OrbitControls
             minPolarAngle={Math.PI / 2}
@@ -65,18 +62,22 @@ const CanvasModel = () => {
         </Center>
         {/* </Suspense> */}
       </Canvas>
-      {snap.isOpenMaterialEditor && (
+      {snap.isOpenMaterialEditor && isMyModelsPage && (
         <MaterialPickerWrapper>
           <MaterialsPicker state={state} snap={snap} />
         </MaterialPickerWrapper>
       )}
-      {snap.isOpenColorPicker && <ColorPicker state={state} snap={snap} />}
-      <div className="absolute top-0 right-0">
-        <button onClick={downloadCanvasToImage} className="p-5 text-lg">
-          <ArrowDownTrayIcon className="h-10 w-10 text-white" />
-        </button>
-      </div>
-    </>
+      {snap.isOpenColorPicker && isMyModelsPage && (
+        <ColorPicker state={state} snap={snap} />
+      )}
+      {isMyModelsPage && (
+        <div className="absolute top-0 right-0">
+          <button onClick={downloadCanvasToImage} className="p-5 text-lg">
+            <ArrowDownTrayIcon className="h-10 w-10 text-white" />
+          </button>
+        </div>
+      )}
+    </div>
   );
 };
 

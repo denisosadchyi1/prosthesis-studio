@@ -1,17 +1,16 @@
 // @ts-nocheck
 import { useRef } from "react";
+import { useParams } from "react-router-dom";
 import { useGLTF, useTexture } from "@react-three/drei";
 import { useSnapshot } from "valtio";
 import state from "../store";
 import { textures } from "../../../common/components/MaterialsPicker/MaterialsPicker";
 import { useGetModelByIdQuery } from "app/api/model.api";
-import { useParams } from "react-router-dom";
 
 const Leg = (props) => {
   const ref = useRef();
   const snap = useSnapshot(state);
   const params = useParams();
-  console.log(params, "params_____leg");
   const {
     data = { prothesisMaterials: snap.prothesisMaterials, colors: snap.colors },
   } = useGetModelByIdQuery(params);

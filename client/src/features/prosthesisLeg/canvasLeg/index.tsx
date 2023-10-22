@@ -35,13 +35,14 @@ const CanvasModel = () => {
   };
 
   return (
-    <>
+    <div className="w-[1453.16px] h-[860px] bg-gray-900">
       <Canvas
         id="canvasLeg"
         shadows
         camera={{ position: [10, 140, 130], fov: 125 }}
         gl={{ preserveDrawingBuffer: true }}
-        className="w-full max-w-full !h-screen max-h-screen transition-all ease-in z-100"
+        color="#111827"
+        className="w-full h-full max-h-screen transition-all ease-in z-100 bg-gray-900"
       >
         <ambientLight intensity={0.5} />
         <Environment preset="city" />
@@ -68,7 +69,7 @@ const CanvasModel = () => {
           <ArrowDownTrayIcon className="h-10 w-10 text-white" />
         </button>
       </div>
-    </>
+    </div>
   );
 };
 
