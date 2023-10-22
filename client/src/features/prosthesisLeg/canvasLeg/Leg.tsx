@@ -4,23 +4,18 @@ import { useGLTF, useTexture } from "@react-three/drei";
 import { useSnapshot } from "valtio";
 import state from "../store";
 import { textures } from "../../../common/components/MaterialsPicker/MaterialsPicker";
+import { useGetModelByIdQuery } from "app/api/model.api";
+import { useParams } from "react-router-dom";
 
 const Leg = (props) => {
   const ref = useRef();
   const snap = useSnapshot(state);
+  const params = useParams();
+  console.log(params, "params_____leg");
+  const {
+    data = { prothesisMaterials: snap.prothesisMaterials, colors: snap.colors },
+  } = useGetModelByIdQuery(params);
   const { nodes } = useGLTF("/models/leg_prosthesis.glb");
-
-  // const laodTextures = async () => {
-  //   textures.forEach((item) => {
-  //     // eslint-disable-next-line
-  //     useTexture(item);
-  //   });
-  //   await setTimeout(() => {
-  //     state.isLoading = false;
-  //   }, [1000]);
-  // };
-
-  // laodTextures();
 
   textures.forEach((item) => {
     // eslint-disable-next-line
@@ -53,8 +48,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object0)}
-              color={snap.colors.object0}
+              {...useTexture(data.prothesisMaterials.object0)}
+              color={data.colors.object0}
             />
           </mesh>
           <mesh
@@ -68,8 +63,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object1)}
-              color={snap.colors.object1}
+              {...useTexture(data.prothesisMaterials.object1)}
+              color={data.colors.object1}
             />
           </mesh>
           <mesh
@@ -83,8 +78,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object2)}
-              color={snap.colors.object2}
+              {...useTexture(data.prothesisMaterials.object2)}
+              color={data.colors.object2}
             />
           </mesh>
           <mesh
@@ -98,8 +93,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object3)}
-              color={snap.colors.object3}
+              {...useTexture(data.prothesisMaterials.object3)}
+              color={data.colors.object3}
             />
           </mesh>
           <mesh
@@ -113,8 +108,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object4)}
-              color={snap.colors.object4}
+              {...useTexture(data.prothesisMaterials.object4)}
+              color={data.colors.object4}
             />
           </mesh>
           <mesh
@@ -128,8 +123,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object5)}
-              color={snap.colors.object5}
+              {...useTexture(data.prothesisMaterials.object5)}
+              color={data.colors.object5}
             />
           </mesh>
           <mesh
@@ -143,8 +138,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object6)}
-              color={snap.colors.object6}
+              {...useTexture(data.prothesisMaterials.object6)}
+              color={data.colors.object6}
             />
           </mesh>
           <mesh
@@ -158,8 +153,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object7)}
-              color={snap.colors.object7}
+              {...useTexture(data.prothesisMaterials.object7)}
+              color={data.colors.object7}
             />
           </mesh>
           <mesh
@@ -173,8 +168,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object8)}
-              color={snap.colors.object8}
+              {...useTexture(data.prothesisMaterials.object8)}
+              color={data.colors.object8}
             />
           </mesh>
           <mesh
@@ -188,8 +183,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object9)}
-              color={snap.colors.object9}
+              {...useTexture(data.prothesisMaterials.object9)}
+              color={data.colors.object9}
             />
           </mesh>
           <mesh
@@ -203,8 +198,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object10)}
-              color={snap.colors.object10}
+              {...useTexture(data.prothesisMaterials.object10)}
+              color={data.colors.object10}
             />
           </mesh>
           <mesh
@@ -218,8 +213,8 @@ const Leg = (props) => {
           >
             <meshStandardMaterial
               // needsUpdate={true}
-              {...useTexture(snap.prothesisMaterials.object11)}
-              color={snap.colors.object11}
+              {...useTexture(data.prothesisMaterials.object11)}
+              color={data.colors.object11}
             />
           </mesh>
         </group>

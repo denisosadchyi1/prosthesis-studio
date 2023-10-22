@@ -8,9 +8,32 @@ import MaterialsPicker from "common/components/MaterialsPicker/MaterialsPicker";
 import state from "../store";
 import { MaterialPickerWrapper } from "pages/TestPage/styled";
 import SpinningLoader from "common/components/SpinningLoader/SpinningLoader";
+import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
+import { useCreateModelMutation } from "app/api/model.api";
+import { useAuth } from "common/hooks/auth.hook";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
+  const [save] = useCreateModelMutation();
+  const { userId } = useAuth();
+
+  const downloadCanvasToImage = () => {
+    const canvas = document.querySelector("canvas");
+    const dataURL = canvas.toDataURL("image/jpeg", 0.75);
+    console.log(dataURL, "dataURL");
+
+    save({
+      modelId: snap.id,
+      icon: dataURL,
+      userId,
+      name: "My Model1",
+      model: {
+        prothesisMaterials: snap.prothesisMaterials,
+        colors: snap.colors,
+      },
+    });
+  };
+
   return (
     <>
       <Canvas
@@ -40,6 +63,11 @@ const CanvasModel = () => {
         </MaterialPickerWrapper>
       )}
       {snap.isOpenColorPicker && <ColorPicker state={state} snap={snap} />}
+      <div className="absolute top-0 right-0">
+        <button onClick={downloadCanvasToImage} className="p-5 text-lg">
+          <ArrowDownTrayIcon className="h-10 w-10 text-white" />
+        </button>
+      </div>
     </>
   );
 };

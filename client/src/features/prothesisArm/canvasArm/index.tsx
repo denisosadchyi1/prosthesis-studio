@@ -10,21 +10,37 @@ import MaterialsPicker from "common/components/MaterialsPicker/MaterialsPicker";
 import state from "../store";
 import { Suspense, useRef } from "react";
 import { MaterialPickerWrapper } from "pages/TestPage/styled";
+import { useCreateModelMutation } from "app/api/model.api";
+import { useAuth } from "common/hooks/auth.hook";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
+  const [save] = useCreateModelMutation();
+  const { userId } = useAuth();
 
   const downloadCanvasToImage = () => {
     const canvas = document.querySelector("canvas");
     const dataURL = canvas.toDataURL("image/jpeg", 0.75);
     console.log(dataURL, "dataURL");
-    const link = document.createElement("a");
 
-    link.href = dataURL;
-    link.download = "canvas.png";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    save({
+      modelId: snap.id,
+      icon: dataURL,
+      userId,
+      name: "My Model1",
+      model: {
+        prothesisMaterials: snap.prothesisMaterials,
+        colors: snap.colors,
+      },
+    });
+
+    // const link = document.createElement("a");
+
+    // link.href = dataURL;
+    // link.download = "canvas.png";
+    // document.body.appendChild(link);
+    // link.click();
+    // document.body.removeChild(link);
   };
 
   return (

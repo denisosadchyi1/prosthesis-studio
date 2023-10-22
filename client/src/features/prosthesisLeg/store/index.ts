@@ -23,7 +23,7 @@ const state = proxy({
     object17: "#ffffff",
     object18: "#ffffff",
   },
-  id: "armId1",
+  id: "legId1",
   isLeg: false,
   prothesisMaterials: {
     object0: {

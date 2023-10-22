@@ -6,12 +6,12 @@ import TestPage from "pages/TestPage/TestPage";
 import { useParams } from "react-router-dom";
 
 enum ProthesisPath {
-  leg = "leg",
-  arm = "arm",
+  leg = "legId1",
+  arm = "armId1",
 }
 
-const getProthesis = (path: string) => {
-  switch (path) {
+const getProthesis = (modelId: string) => {
+  switch (modelId) {
     case ProthesisPath.leg:
       return <ProsthesisLeg />;
     case ProthesisPath.arm:
@@ -22,8 +22,8 @@ const getProthesis = (path: string) => {
 };
 
 export const ProthesisPage = () => {
-  let { path } = useParams();
-  console.log(path, "path");
-  return getProthesis(path);
+  let { modelId } = useParams();
+  console.log(modelId, "path");
+  return getProthesis(modelId);
   //   return <div>{getProthesis(path)}</div>;
 };
