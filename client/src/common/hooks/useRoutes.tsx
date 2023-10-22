@@ -58,6 +58,14 @@ export const useRoutes = (isAuth) => {
             </RequireAuth>
           }
         />
+        {/* <Route
+          path={myModelsPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <MyModelsPage />
+            </RequireAuth>
+          }
+        /> */}
         <Route
           path={myModelsPath}
           element={
@@ -65,9 +73,18 @@ export const useRoutes = (isAuth) => {
               <MyModelsPage />
             </RequireAuth>
           }
-        />
-        <Route path={_3dModelsPath} element={<D3ModelsPage />}>
-          <Route path="prothesis/:path" element={<ProthesisPage />} />
+        >
+          <Route path="prothesis/:userId/:modelId/:customModelId" element={<ProthesisPage />} />
+        </Route>
+        <Route
+          path={_3dModelsPath}
+          element={
+            <RequireAuth isAuth={isAuth}>
+              <D3ModelsPage />
+            </RequireAuth>
+          }
+        >
+          <Route path="prothesis/:modelId" element={<ProthesisPage />} />
         </Route>
       </Route>
       <Route path={loginPath} element={<Login />} />
