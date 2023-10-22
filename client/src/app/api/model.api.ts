@@ -14,6 +14,7 @@ const extendedApi = appApi.injectEndpoints({
         method: "POST",
         body: model,
       }),
+      invalidatesTags: ["Model"],
     }),
     getModelById: builder.query<any, GetModelProps>({
       query: ({ userId, modelId, customModelId }) => ({
@@ -24,6 +25,15 @@ const extendedApi = appApi.injectEndpoints({
       query: ({ userId }) => ({
         url: `/models/${userId}/`,
       }),
+      providesTags: ["Model"],
+    }),
+    deleteModel: builder.mutation<any, GetModelProps>({
+      query: (data) => ({
+        url: `/models/delete`,
+        method: "DELETE",
+        body: data,
+      }),
+      invalidatesTags: ["Model"],
     }),
   }),
 });
@@ -32,4 +42,5 @@ export const {
   useCreateModelMutation,
   useGetModelByIdQuery,
   useGetModelsQuery,
+  useDeleteModelMutation,
 } = extendedApi;

@@ -7,6 +7,7 @@ const appApi = createApi({
   keepUnusedDataFor: 60 * 60,
   baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
   endpoints: () => ({}),
+  tagTypes: ["Model"],
 });
 
 export default appApi;
