@@ -141,6 +141,7 @@ const state = proxy({
       aoMap: "/textures/leather/Leather_008_Ambient_Occlusion.jpg",
     },
   },
+  isLoading: true,
   currentObject: "",
   currentMaterial: "",
   isOpenMaterialEditor: false,

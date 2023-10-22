@@ -347,7 +347,7 @@ function Picker() {
 }
 
 export default function ProthesisPage() {
-  useGLTF.preload("leg_prosthesis.glb");
+  useGLTF.preload("/models/leg_prosthesis.glb");
   // useGLTF.preload("shoe-draco.glb");
   return (
     <>

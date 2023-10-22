@@ -131,7 +131,7 @@ export default function ShoePage() {
           />
           <Suspense fallback={`Loading....`}>
             <Shoe />
-            <Environment files="royal_esplanade_1k.hdr" />
+            <Environment files="/models/royal_esplanade_1k.hdr" />
             <ContactShadows
               rotation-x={Math.PI / 2}
               position={[0, -0.8, 0]}

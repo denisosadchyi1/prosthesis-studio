@@ -7,6 +7,7 @@ import Leg from "./Leg";
 import MaterialsPicker from "common/components/MaterialsPicker/MaterialsPicker";
 import state from "../store";
 import { MaterialPickerWrapper } from "pages/TestPage/styled";
+import SpinningLoader from "common/components/SpinningLoader/SpinningLoader";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
@@ -21,17 +22,17 @@ const CanvasModel = () => {
       >
         <ambientLight intensity={0.5} />
         <Environment preset="city" />
-        <Suspense fallback={null}>
-          <Center position={[0, 30, 0]}>
-            <Leg />
-            <OrbitControls
-              minPolarAngle={Math.PI / 2}
-              maxPolarAngle={Math.PI / 2}
-              enableZoom={false}
-              enablePan={false}
-            />
-          </Center>
-        </Suspense>
+        {/* <Suspense fallback={<SpinningLoader />}> */}
+        <Center position={[0, 45, 0]}>
+          <Leg />
+          <OrbitControls
+            minPolarAngle={Math.PI / 2}
+            maxPolarAngle={Math.PI / 2}
+            enableZoom={false}
+            enablePan={false}
+          />
+        </Center>
+        {/* </Suspense> */}
       </Canvas>
       {snap.isOpenMaterialEditor && (
         <MaterialPickerWrapper>

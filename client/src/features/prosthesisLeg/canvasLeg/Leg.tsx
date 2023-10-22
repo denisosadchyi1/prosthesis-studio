@@ -1,5 +1,5 @@
 // @ts-nocheck
-import {  useRef } from "react";
+import { useRef } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
 import { useSnapshot } from "valtio";
 import state from "../store";
@@ -9,6 +9,18 @@ const Leg = (props) => {
   const ref = useRef();
   const snap = useSnapshot(state);
   const { nodes } = useGLTF("/models/leg_prosthesis.glb");
+
+  // const laodTextures = async () => {
+  //   textures.forEach((item) => {
+  //     // eslint-disable-next-line
+  //     useTexture(item);
+  //   });
+  //   await setTimeout(() => {
+  //     state.isLoading = false;
+  //   }, [1000]);
+  // };
+
+  // laodTextures();
 
   textures.forEach((item) => {
     // eslint-disable-next-line
