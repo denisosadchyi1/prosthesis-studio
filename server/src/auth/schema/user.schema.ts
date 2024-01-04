@@ -13,6 +13,8 @@ export class User {
   email: string;
   @Prop()
   password: string;
+  @Prop()
+  role: string;
 }
 
 export const UserClassSchema = SchemaFactory.createForClass(User);

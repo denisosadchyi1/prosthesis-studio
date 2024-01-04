@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
@@ -33,6 +34,7 @@ export class AmazonS3Service {
       throw new Error('Error save custom model S3');
     }
   }
+  
   async getCustomModelById(data: Omit<CustomModelProps, 'model'>) {
     const getObjectCommand = new GetObjectCommand({
       Bucket: 'mern-app-test',

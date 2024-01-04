@@ -13,6 +13,7 @@ interface UserData {
   firstName: string;
   lastName: string;
   email: string;
+  role: string;
 }
 @Injectable()
 export class UserService {
@@ -31,6 +32,7 @@ export class UserService {
       email: user.email,
       firstName: user.firstName,
       lastName: user.lastName,
+      role: user.role,
     };
   }
   async updateUser(

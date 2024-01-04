@@ -1,17 +1,16 @@
 // @ts-nocheck
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { useParams } from "react-router-dom";
 import { useGLTF, useTexture } from "@react-three/drei";
 import { useSnapshot } from "valtio";
 import state from "../store";
 import { textures } from "../../../common/components/MaterialsPicker/MaterialsPicker";
 import { useGetModelByIdQuery } from "app/api/model.api";
-import { useParams } from "react-router-dom";
 
 const Leg = (props) => {
   const ref = useRef();
   const snap = useSnapshot(state);
   const params = useParams();
-  console.log(params, "params_____leg");
   const {
     data = { prothesisMaterials: snap.prothesisMaterials, colors: snap.colors },
   } = useGetModelByIdQuery(params);
@@ -21,6 +20,8 @@ const Leg = (props) => {
     // eslint-disable-next-line
     useTexture(item);
   });
+
+  console.log(snap, "snap");
 
   return (
     <group
@@ -47,7 +48,6 @@ const Leg = (props) => {
             }}
           >
             <meshStandardMaterial
-              // needsUpdate={true}
               {...useTexture(data.prothesisMaterials.object0)}
               color={data.colors.object0}
             />
@@ -62,7 +62,6 @@ const Leg = (props) => {
             }}
           >
             <meshStandardMaterial
-              // needsUpdate={true}
               {...useTexture(data.prothesisMaterials.object1)}
               color={data.colors.object1}
             />
@@ -77,7 +76,6 @@ const Leg = (props) => {
             }}
           >
             <meshStandardMaterial
-              // needsUpdate={true}
               {...useTexture(data.prothesisMaterials.object2)}
               color={data.colors.object2}
             />

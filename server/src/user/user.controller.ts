@@ -20,6 +20,12 @@ export class UserController {
 
     res.json(user);
   }
+  @Get('/:id/role')
+  async getRole(@Param('id') id: string, @Res() res: Response) {
+    const role = (await this.userService.getUserById(id)).role;
+
+    res.json(role);
+  }
   @Patch('/:id')
   async updateUser(
     @Body() updateUserDto: updateDto,

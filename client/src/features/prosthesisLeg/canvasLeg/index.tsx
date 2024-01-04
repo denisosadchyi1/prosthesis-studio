@@ -6,18 +6,20 @@ import ColorPicker from "../../../common/components/ColorPicker/ColorPicker";
 import Leg from "./Leg";
 import MaterialsPicker from "common/components/MaterialsPicker/MaterialsPicker";
 import state from "../store";
-import { MaterialPickerWrapper } from "pages/TestPage/styled";
 import SpinningLoader from "common/components/SpinningLoader/SpinningLoader";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/outline";
 import { useCreateModelMutation } from "app/api/model.api";
 import { useAuth } from "common/hooks/auth.hook";
 import { CreateModelBtn } from "common/components/CreateModelBtn";
 import { toast } from "react-toastify";
+import { useParams } from "react-router-dom";
+import { MaterialPickerWrapper } from "common/components/MaterialsPicker/styled";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
   const [save] = useCreateModelMutation();
   const { userId } = useAuth();
+  const params = useParams();
 
   const downloadCanvasToImage = async (name: string) => {
     const canvas = document.querySelector("canvas");
@@ -41,14 +43,17 @@ const CanvasModel = () => {
     }
   };
 
+  const isMyModelsPage = !params.customModelId;
+
   return (
-    <>
+    <div className="w-[1453.16px] h-[860px] bg-gray-900">
       <Canvas
         id="canvasLeg"
         shadows
         camera={{ position: [10, 140, 130], fov: 125 }}
         gl={{ preserveDrawingBuffer: true }}
-        className="w-full max-w-full !h-screen max-h-screen transition-all ease-in z-100"
+        color="#111827"
+        className="w-full h-full max-h-screen transition-all ease-in z-100 bg-gray-900"
       >
         <ambientLight intensity={0.5} />
         <Environment preset="city" />
@@ -64,14 +69,18 @@ const CanvasModel = () => {
         </Center>
         {/* </Suspense> */}
       </Canvas>
-      {snap.isOpenMaterialEditor && (
+      {snap.isOpenMaterialEditor && isMyModelsPage && (
         <MaterialPickerWrapper>
           <MaterialsPicker state={state} snap={snap} />
         </MaterialPickerWrapper>
       )}
-      {snap.isOpenColorPicker && <ColorPicker state={state} snap={snap} />}
-      <CreateModelBtn handleCreate={downloadCanvasToImage} />
-    </>
+      {snap.isOpenColorPicker && isMyModelsPage && (
+        <ColorPicker state={state} snap={snap} />
+      )}
+      {isMyModelsPage && (
+        <CreateModelBtn handleCreate={downloadCanvasToImage} />
+      )}
+    </div>
   );
 };
 

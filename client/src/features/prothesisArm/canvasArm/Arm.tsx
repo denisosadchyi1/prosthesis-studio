@@ -1,14 +1,25 @@
 // @ts-nocheck
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { useParams } from "react-router-dom";
 import { useGLTF, useTexture } from "@react-three/drei";
 import { useSnapshot } from "valtio";
 import state from "../store";
+import { useGetModelByIdQuery } from "../../../app/api/model.api";
 import prosthesisLegState from "../../prosthesisLeg/store";
 import { textures } from "../../../common/components/MaterialsPicker/MaterialsPicker";
 
 const ProthesisArm = (props) => {
   const ref = useRef();
   const snap = useSnapshot(state);
+  const params = useParams();
+  console.log(params.userId, "params");
+  const {
+    data = { prothesisMaterials: snap.prothesisMaterials, colors: snap.colors },
+    // data = { prothesisMaterials: snap.prothesisMaterials, colors: snap.colors },
+  } = useGetModelByIdQuery(params, {
+    skip: !params.userId,
+  });
+
   const { nodes } = useGLTF("/models/compression_prothesis_arm.glb");
 
   textures.forEach((item) => {
@@ -32,7 +43,6 @@ const ProthesisArm = (props) => {
       <group rotation={[-Math.PI / 2, 0, 0]}>
         <mesh
           geometry={nodes.Object_2.geometry}
-          material-color={snap.colors["object2"]}
           onClick={(e) => {
             e.stopPropagation();
             state.currentObject = "object2";
@@ -40,8 +50,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object2"])}
-            color={snap.colors["object2"]}
+            {...useTexture(data.prothesisMaterials["object2"])}
+            color={data.colors["object2"]}
           />
         </mesh>
         <mesh
@@ -53,8 +63,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object3"])}
-            color={snap.colors["object3"]}
+            {...useTexture(data.prothesisMaterials["object3"])}
+            color={data.colors["object3"]}
           />
         </mesh>
         <mesh
@@ -66,8 +76,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object4"])}
-            color={snap.colors["object4"]}
+            {...useTexture(data.prothesisMaterials["object4"])}
+            color={data.colors["object4"]}
           />
         </mesh>
         <mesh
@@ -79,8 +89,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object5"])}
-            color={snap.colors["object5"]}
+            {...useTexture(data.prothesisMaterials["object5"])}
+            color={data.colors["object5"]}
           />
         </mesh>
         <mesh
@@ -89,12 +99,11 @@ const ProthesisArm = (props) => {
             e.stopPropagation();
             state.currentObject = "object6";
           }}
-          color={snap.colors["object6"]}
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object6"])}
-            color={snap.colors["object6"]}
+            {...useTexture(data.prothesisMaterials["object6"])}
+            color={data.colors["object6"]}
           />
         </mesh>
         <mesh
@@ -106,8 +115,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object7"])}
-            color={snap.colors["object7"]}
+            {...useTexture(data.prothesisMaterials["object7"])}
+            color={data.colors["object7"]}
           />
         </mesh>
         <mesh
@@ -119,8 +128,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object8"])}
-            color={snap.colors["object8"]}
+            {...useTexture(data.prothesisMaterials["object8"])}
+            color={data.colors["object8"]}
           />
         </mesh>
         <mesh
@@ -132,8 +141,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object9"])}
-            color={snap.colors["object9"]}
+            {...useTexture(data.prothesisMaterials["object9"])}
+            color={data.colors["object9"]}
           />
         </mesh>
         <mesh
@@ -145,8 +154,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object10"])}
-            color={snap.colors["object10"]}
+            {...useTexture(data.prothesisMaterials["object10"])}
+            color={data.colors["object10"]}
           />
         </mesh>
         <mesh
@@ -158,8 +167,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object11"])}
-            color={snap.colors["object11"]}
+            {...useTexture(data.prothesisMaterials["object11"])}
+            color={data.colors["object11"]}
           />
         </mesh>
         <mesh
@@ -171,8 +180,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object12"])}
-            color={snap.colors["object12"]}
+            {...useTexture(data.prothesisMaterials["object12"])}
+            color={data.colors["object12"]}
           />
         </mesh>
         <mesh
@@ -184,8 +193,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object13"])}
-            color={snap.colors["object13"]}
+            {...useTexture(data.prothesisMaterials["object13"])}
+            color={data.colors["object13"]}
           />
         </mesh>
         <mesh
@@ -197,8 +206,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object14"])}
-            color={snap.colors["object14"]}
+            {...useTexture(data.prothesisMaterials["object14"])}
+            color={data.colors["object14"]}
           />
         </mesh>
         <mesh
@@ -210,8 +219,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object15"])}
-            color={snap.colors["object15"]}
+            {...useTexture(data.prothesisMaterials["object15"])}
+            color={data.colors["object15"]}
           />
         </mesh>
         <mesh
@@ -223,8 +232,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object16"])}
-            color={snap.colors["object6"]}
+            {...useTexture(data.prothesisMaterials["object16"])}
+            color={data.colors["object6"]}
           />
         </mesh>
         <mesh
@@ -236,8 +245,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object17"])}
-            color={snap.colors["object17"]}
+            {...useTexture(data.prothesisMaterials["object17"])}
+            color={data.colors["object17"]}
           />
         </mesh>
         <mesh
@@ -249,8 +258,8 @@ const ProthesisArm = (props) => {
         >
           <meshStandardMaterial
             needsUpdate={true}
-            {...useTexture(snap.prothesisMaterials["object18"])}
-            color={snap.colors["object18"]}
+            {...useTexture(data.prothesisMaterials["object18"])}
+            color={data.colors["object18"]}
           />
         </mesh>
       </group>

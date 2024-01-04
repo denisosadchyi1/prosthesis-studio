@@ -23,11 +23,11 @@ const images = [
     icon: "/images/leg_prothesis_image.jpeg",
     modelId: "legId1",
   },
-  {
-    name: "Prothesis Arm",
-    icon: "/images/arm_prothesis_image.jpeg",
-    modelId: "armId1",
-  },
+  // {
+  //   name: "Prothesis Arm",
+  //   icon: "/images/arm_prothesis_image.jpeg",
+  //   modelId: "armId1",
+  // },
 ];
 
 export const Gallery = ({ modelsIcon = images, handleDelete }: Props) => {
