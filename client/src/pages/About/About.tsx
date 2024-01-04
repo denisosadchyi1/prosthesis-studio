@@ -1,29 +1,28 @@
 import React from "react";
-import {
-  AboutWrapper,
-  AboutInfoWrapper,
-  AboutLinkItem,
-} from "./styled";
+import { AboutWrapper, AboutInfoWrapper, AboutLinkItem } from "./styled";
 
 export const About = () => {
   return (
     <AboutWrapper>
-      <AboutInfoWrapper>
-        Hi, this application is a software product for the topic of my thesis.
-        The main functions performed by my application are the configurator of
-        the 3D model of sneakers or teapot, with the help of special tools you can choose
-        your own design that you like. I can use any T-shirt, cap, other model
-        of sneakers, teapot etc. as a 3D model. My application is based on React and
-        Canvas rendering for my 3D model. The application is written in the
-        JavaScript programming language, namely using the React framework, I
-        also used the typescript programming language, to type my data. For the
-        backend of my application, I chose the programming language NodeJs, I
-        choose Mongo for my database. <br /> I have used many modern
-        technologies and libraries that are now widely used in real projects and
-        are quite popular, namely: React, node-sass, materialize-css,
-        react-router-dom, react-hook-form, react-three-fiber, styled-components,
-        three, typescript, yup. <br /> To implement the 3D model, I used a
-        fairly common library for working with 3D graphics, namely three -{" "}
+      <div className="text-white text-lg font-sans">
+        This web application, designed for my thesis project, is an innovative
+        software product aimed at creating and customizing three-dimensional
+        models of prosthetics, specifically to adapt to the individual needs of
+        each user. Implemented using modern technologies and popular libraries,
+        the application is built on the React framework and utilizes Canvas for
+        rendering three-dimensional models. Key functionalities include a
+        configurator allowing users to choose their preferred prosthetic design
+        through specialized tools. Additionally, the selection of a 3D model for
+        the prosthesis can be made from a diverse range of available models.
+        TypeScript is employed for data typing, while the backend is developed
+        using the Node.js programming language, and the database is structured
+        with MongoDB and AWS S3. For three-dimensional modeling, the widely-used
+        Three.js library is employed, and the rendering of models is facilitated
+        by react-three-fiber. Furthermore, the project incorporates popular
+        technologies and libraries such as React, node-sass, materialize-css,
+        react-router-dom, react-hook-form, styled-components, and yup. Below are
+        links that were valuable during the development of this software
+        product: <br />
         <a href="https://threejs.org/">https://threejs.org/</a>, for the
         rendering of my model, I used react-three-fiber -
         <a href="https://github.com/pmndrs/react-three-fiber">
@@ -45,7 +44,10 @@ export const About = () => {
         <AboutLinkItem href="https://www.youtube.com/watch?v=xy_tbV4pC54&t=255s">
           3D model configurator with React Three Fiber and gltfjsx
         </AboutLinkItem>
-      </AboutInfoWrapper>
+      </div>
+      <div className="text-white font-mono mt-60">
+        Contact Me: osadchydenis@gmail.com
+      </div>
     </AboutWrapper>
   );
 };

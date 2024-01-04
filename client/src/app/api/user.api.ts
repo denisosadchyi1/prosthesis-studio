@@ -34,6 +34,18 @@ const extendedApi = appApi.injectEndpoints({
       }),
     }),
 
+    getRole: builder.query<User, UserCredentials>({
+      query: ({ id, token }) => ({
+        url: `/user/${id}/role`,
+        headers: {
+          "Content-Type": "application/json",
+          accept: "text/plain",
+          Authorization: `Bearer ${token}`,
+        },
+        method: "GET",
+      }),
+    }),
+
     updateUser: builder.mutation<{ message: string }, UpdateUser>({
       query: ({ id, newUser, token }) => ({
         url: `/user/${id}`,
@@ -76,6 +88,7 @@ const extendedApi = appApi.injectEndpoints({
 
 export const {
   useDeleteUserMutation,
+  useGetRoleQuery,
   useGetUserQuery,
   useUpdateUserMutation,
   useUpdatePasswordMutation,

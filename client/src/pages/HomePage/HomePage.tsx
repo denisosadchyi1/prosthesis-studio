@@ -1,5 +1,4 @@
 import { paths } from "common/routes/routes";
-import TestPage from "pages/TestPage/TestPage";
 import React from "react";
 import { NavLink } from "react-router-dom";
 

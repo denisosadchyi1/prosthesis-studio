@@ -14,6 +14,7 @@ import {
   useUpdatePasswordMutation,
   User,
   UpdatePassword,
+  useGetRoleQuery,
 } from "app/api/user.api";
 import { useAuth } from "common/hooks/auth.hook";
 
@@ -22,6 +23,8 @@ export const Profile = () => {
   const [open, setOpen] = useState(false);
   const { Modal } = useModal();
   const { data, refetch } = useGetUserQuery({ id: userId, token });
+  const { data: role } = useGetRoleQuery({ id: userId, token });
+  console.log(role, "role");
   const [updateUser] = useUpdateUserMutation();
   const [deleteUser] = useDeleteUserMutation();
   const [updatePassword] = useUpdatePasswordMutation();

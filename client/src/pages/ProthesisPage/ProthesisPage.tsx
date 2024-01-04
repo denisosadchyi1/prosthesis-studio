@@ -1,7 +1,5 @@
-// import LegProthesis from "pages/TestPage/TestPage";
 import { ProsthesisLeg } from "features/prosthesisLeg/ProsthesisLeg";
 import ProthesisArm from "features/prothesisArm/ProthesisArm";
-import TestPage from "pages/TestPage/TestPage";
 // import LegProthesis from "pages/ProthesisPageTest/ProthesisPage";
 import { useParams } from "react-router-dom";
 

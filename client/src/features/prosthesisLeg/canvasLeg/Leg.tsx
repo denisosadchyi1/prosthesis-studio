@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { useGLTF, useTexture } from "@react-three/drei";
 import { useSnapshot } from "valtio";
@@ -20,6 +20,8 @@ const Leg = (props) => {
     // eslint-disable-next-line
     useTexture(item);
   });
+
+  console.log(snap, "snap");
 
   return (
     <group
@@ -46,7 +48,6 @@ const Leg = (props) => {
             }}
           >
             <meshStandardMaterial
-              // needsUpdate={true}
               {...useTexture(data.prothesisMaterials.object0)}
               color={data.colors.object0}
             />
@@ -61,7 +62,6 @@ const Leg = (props) => {
             }}
           >
             <meshStandardMaterial
-              // needsUpdate={true}
               {...useTexture(data.prothesisMaterials.object1)}
               color={data.colors.object1}
             />
@@ -76,7 +76,6 @@ const Leg = (props) => {
             }}
           >
             <meshStandardMaterial
-              // needsUpdate={true}
               {...useTexture(data.prothesisMaterials.object2)}
               color={data.colors.object2}
             />

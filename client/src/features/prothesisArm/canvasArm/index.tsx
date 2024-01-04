@@ -9,12 +9,12 @@ import Arm from "./Arm";
 import MaterialsPicker from "common/components/MaterialsPicker/MaterialsPicker";
 import state from "../store";
 import { Suspense, useRef } from "react";
-import { MaterialPickerWrapper } from "pages/TestPage/styled";
 import { useCreateModelMutation } from "app/api/model.api";
 import { useAuth } from "common/hooks/auth.hook";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 import { CreateModelBtn } from "common/components/CreateModelBtn";
+import { MaterialPickerWrapper } from "common/components/MaterialsPicker/styled";
 
 const CanvasModel = () => {
   const snap = useSnapshot(state);
@@ -59,7 +59,6 @@ const CanvasModel = () => {
       >
         <ambientLight intensity={0.5} />
         <Environment preset="city" />
-        {/* <Suspense fallback={null}> */}
         <Center position={[0, 50, 0]}>
           <Arm />
           <OrbitControls
@@ -69,15 +68,18 @@ const CanvasModel = () => {
             enablePan={false}
           />
         </Center>
-        {/* </Suspense> */}
       </Canvas>
       {snap.isOpenMaterialEditor && isMyModelsPage && (
         <MaterialPickerWrapper>
           <MaterialsPicker state={state} snap={snap} />
         </MaterialPickerWrapper>
       )}
-      {snap.isOpenColorPicker && <ColorPicker state={state} snap={snap} />}
-      <CreateModelBtn handleCreate={downloadCanvasToImage} />
+      {snap.isOpenColorPicker && isMyModelsPage && (
+        <ColorPicker state={state} snap={snap} />
+      )}
+      {isMyModelsPage && (
+        <CreateModelBtn handleCreate={downloadCanvasToImage} />
+      )}
     </div>
   );
 };

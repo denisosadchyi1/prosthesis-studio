@@ -4,6 +4,7 @@ import colors from "static/colors";
 export const AboutWrapper = styled.div`
   width: 1000px;
   margin: 100px auto;
+  color: "#FFF";
 
   &:hover {
     transition: box-shadow 0.8s ease-in-out;
@@ -15,7 +16,7 @@ export const AboutInfoWrapper = styled.div`
   font-size: 20px;
   line-height: 29px;
   font-weight: 700;
-  color: ${colors.darkInputText};
+  color: "#FFF";
   font-style: ital;
   font-family: "Gill Sans", sans-serif;
   a {
@@ -29,4 +30,4 @@ export const AboutLinkItem = styled.a`
   display: block;
   margin: 3px 0;
   text-decoration: underline;
-`; 
+`;
