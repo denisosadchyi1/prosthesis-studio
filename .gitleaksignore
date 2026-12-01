@@ -1,0 +1,5 @@
+# Reviewed false positives (gitleaks fingerprints: commit:file:rule:line).
+# Fixed test-only JWT secret used by the API e2e suite.
+8baf50a1a7b39868d5d5da33d4fcc84a49dae43f:apps/api/test/setup/test-app.ts:generic-api-key:31
+# Placeholder badge token in the NestJS starter README of the 2023 server.
+d0078107dfb72066250470728ef225080e7a901e:server/README.md:generic-api-key:5
