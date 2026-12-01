@@ -1,4 +1,5 @@
 import type { PartFinish } from '@prosthesis/shared';
+import { invalidate } from '@react-three/fiber';
 import {
   MeshPhysicalMaterial,
   RepeatWrapping,
@@ -18,7 +19,8 @@ function loadTexture(url: string, repeat: number, srgb: boolean): Texture {
   const cached = textureCache.get(url);
   if (cached) return cached;
 
-  const texture = loader.load(url);
+  // Textures stream in after the material is applied; request a frame once each arrives.
+  const texture = loader.load(url, () => invalidate());
   texture.wrapS = texture.wrapT = RepeatWrapping;
   texture.repeat.setScalar(repeat);
   texture.anisotropy = 8;
@@ -85,19 +87,18 @@ export function applyFinish(material: MeshPhysicalMaterial, finish: PartFinish, 
   }
 }
 
-/** Selection pulses faintly; hover is a steady hint. Kept low so the finish stays readable. */
+/** A steady tint marks the selection; it stays low so the finish being edited remains readable. */
 export function highlightFor(
   part: string,
   selectedPart: string | null,
   hoveredPart: string | null,
-  elapsedSeconds: number,
 ): number {
-  if (part === selectedPart) return 0.03 + 0.02 * Math.sin(elapsedSeconds * 3);
-  if (part === hoveredPart) return 0.025;
+  if (part === selectedPart) return 0.05;
+  if (part === hoveredPart) return 0.03;
   return 0;
 }
 
-/** Runs every frame from `useFrame`; three.js materials are updated in place by design. */
+/** three.js materials are updated in place by design; callers request a new frame afterwards. */
 export function applyHighlight(
   pairs: Iterable<{ part: string; textured: MeshPhysicalMaterial; plain: MeshPhysicalMaterial }>,
   intensityFor: (part: string) => number,

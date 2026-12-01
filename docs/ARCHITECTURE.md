@@ -72,6 +72,9 @@ uploading a new thumbnail does not change `updatedAt`, so the list order reflect
 
 ### Performance
 
+- The studio canvas renders on demand: a frame is drawn only when the camera moves, a finish or the
+  selection changes, or a texture finishes loading. An idle studio uses no GPU time, which matters for
+  laptop batteries and for software-rendered WebGL (it also keeps the CI e2e run fast).
 - Every route except the landing page is lazily loaded; three.js and React Three Fiber are a separate
   chunk that only the studio and the landing preview request.
 - Models are meshopt-compressed (the leg went from 9.2 MB to ~0.2 MB) and textures are 1K WebP

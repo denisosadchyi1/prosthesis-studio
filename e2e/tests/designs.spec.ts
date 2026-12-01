@@ -33,7 +33,8 @@ test.describe('designing and saving', () => {
     await page.getByLabel('Design name').fill('Red anodized hand');
     await page.getByRole('dialog').getByRole('button', { name: 'Save design' }).click();
 
-    await expect(page).toHaveURL(/\/designs\/[a-f0-9]{24}$/);
+    // Saving renders a thumbnail first, which is slow under software WebGL on CI runners.
+    await expect(page).toHaveURL(/\/designs\/[a-f0-9]{24}$/, { timeout: 20_000 });
     await expect(page.getByText('Saved', { exact: true })).toBeVisible();
 
     // Undoing back to the saved state must not leave a phantom "unsaved" marker.
@@ -64,7 +65,8 @@ test.describe('designing and saving', () => {
     await page.goto('/studio/transfemoral-leg');
     await page.getByRole('button', { name: 'Save design' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Save design' }).click();
-    await expect(page).toHaveURL(/\/designs\/[a-f0-9]{24}$/);
+    // Saving renders a thumbnail first, which is slow under software WebGL on CI runners.
+    await expect(page).toHaveURL(/\/designs\/[a-f0-9]{24}$/, { timeout: 20_000 });
     const designUrl = new URL(page.url()).pathname;
 
     const stranger = await browser.newPage();

@@ -14,12 +14,14 @@ type Controls = { target: Vector3; update: () => void };
 function CameraRig({ definition }: { definition: ProsthesisDefinition }) {
   const camera = useThree((state) => state.camera);
   const controls = useThree((state) => state.controls) as unknown as Controls | null;
+  const invalidate = useThree((state) => state.invalidate);
 
   useEffect(() => {
     camera.position.set(...definition.cameraPosition);
     controls?.target.set(0, definition.height * 0.48, 0);
     controls?.update();
-  }, [camera, controls, definition]);
+    invalidate();
+  }, [camera, controls, definition, invalidate]);
 
   return null;
 }
@@ -74,6 +76,8 @@ export function Viewport({ captureRef }: { captureRef: RefObject<CaptureApi | nu
 
   return (
     <Canvas
+      // Render only when something changes (orbiting, edits, loaded textures): an idle studio costs no GPU.
+      frameloop="demand"
       dpr={[1, 2]}
       camera={{ position: definition.cameraPosition, fov: 35, near: 0.05, far: 50 }}
       gl={{ antialias: true, alpha: true }}

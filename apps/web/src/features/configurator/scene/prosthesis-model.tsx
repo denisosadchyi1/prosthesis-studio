@@ -1,6 +1,6 @@
 import type { PartFinish } from '@prosthesis/shared';
 import { useCursor, useGLTF } from '@react-three/drei';
-import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useMemo } from 'react';
 import {
   Box3,
@@ -106,6 +106,9 @@ export function ProsthesisModel({
   const { root, materials } = useMemo(() => buildModel(scene, definition), [scene, definition]);
   const interactive = Boolean(onSelect);
 
+  // The studio renders on demand, so every visual change must request a frame.
+  const invalidate = useThree((state) => state.invalidate);
+
   useEffect(() => {
     for (const [part, pair] of materials) {
       const finish = parts[part];
@@ -113,7 +116,13 @@ export function ProsthesisModel({
       applyFinish(pair.textured, finish, true);
       applyFinish(pair.plain, finish, false);
     }
-  }, [parts, materials]);
+    invalidate();
+  }, [parts, materials, invalidate]);
+
+  useEffect(() => {
+    applyHighlight(materials.values(), (part) => highlightFor(part, selectedPart, hoveredPart));
+    invalidate();
+  }, [materials, selectedPart, hoveredPart, invalidate]);
 
   useEffect(
     () => () => {
@@ -124,12 +133,6 @@ export function ProsthesisModel({
     },
     [materials],
   );
-
-  useFrame(({ clock }) => {
-    applyHighlight(materials.values(), (part) =>
-      highlightFor(part, selectedPart, hoveredPart, clock.elapsedTime),
-    );
-  });
 
   useCursor(interactive && hoveredPart !== null);
 
