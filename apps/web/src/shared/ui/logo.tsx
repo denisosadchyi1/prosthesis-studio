@@ -14,8 +14,9 @@ export function Logo({ className, compact = false }: { className?: string; compa
           fill="#5eead4"
         />
       </svg>
-      <span className={cn(compact && 'hidden sm:inline')}>
-        Prosthesis<span className="text-brand">Studio</span>
+      {/* Visually hidden rather than removed on phones, so the link keeps its accessible name. */}
+      <span className={cn(compact && 'sr-only sm:not-sr-only')}>
+        Prosthesis <span className="text-brand">Studio</span>
       </span>
     </span>
   );

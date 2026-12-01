@@ -73,7 +73,7 @@ export function AppLayout() {
     <>
       <header className="sticky top-0 z-40 h-16 border-b border-line bg-canvas/80 backdrop-blur">
         <div className="mx-auto flex h-full max-w-[1600px] items-center gap-3 px-4 sm:gap-6">
-          <Link to="/" aria-label="Prosthesis Studio home">
+          <Link to="/">
             <Logo compact />
           </Link>
           <nav aria-label="Main" className="flex items-center gap-1">

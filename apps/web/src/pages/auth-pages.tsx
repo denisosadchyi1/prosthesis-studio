@@ -82,7 +82,7 @@ export function LoginPage() {
           New here?{' '}
           <Link
             to={`/register${next ? `?next=${encodeURIComponent(next)}` : ''}`}
-            className="text-brand hover:underline"
+            className="text-brand underline underline-offset-4 hover:text-brand-strong"
           >
             Create an account
           </Link>
@@ -148,7 +148,7 @@ export function RegisterPage() {
           Already registered?{' '}
           <Link
             to={`/login${next ? `?next=${encodeURIComponent(next)}` : ''}`}
-            className="text-brand hover:underline"
+            className="text-brand underline underline-offset-4 hover:text-brand-strong"
           >
             Sign in
           </Link>

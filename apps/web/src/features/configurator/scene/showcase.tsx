@@ -16,6 +16,7 @@ export default function Showcase({ modelId }: { modelId: ProsthesisModelId }) {
       dpr={[1, 2]}
       camera={{ position: definition.cameraPosition, fov: 35 }}
       gl={{ antialias: true, alpha: true }}
+      role="img"
       aria-label={`Rotating preview of the ${definition.name.toLowerCase()}`}
     >
       <Suspense fallback={null}>
