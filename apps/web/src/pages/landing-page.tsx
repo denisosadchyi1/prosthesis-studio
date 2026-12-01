@@ -4,9 +4,11 @@ import { Link } from 'react-router';
 import { MATERIAL_LIST } from '@/features/configurator/catalog/materials';
 import { MODEL_LIST } from '@/features/configurator/catalog/models';
 import { useSession } from '@/features/auth/api';
+import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { buttonClass } from '@/shared/ui/button-class';
 
 const Showcase = lazy(() => import('@/features/configurator/scene/showcase'));
+const LIVE_PREVIEW_QUERY = '(min-width: 1024px) and (prefers-reduced-motion: no-preference)';
 
 const PART_COUNT = MODEL_LIST.reduce((sum, model) => sum + model.parts.length, 0);
 
@@ -30,8 +32,23 @@ function Feature({
   );
 }
 
+/** A still frame from the studio: shown on small screens, with reduced motion, and while three.js loads. */
+function HeroPoster() {
+  return (
+    <img
+      src="/images/hero-hand.webp"
+      alt="Myoelectric hand prosthesis rendered in the studio"
+      width={720}
+      height={720}
+      className="absolute inset-[6%] size-[88%] object-contain [mask-image:radial-gradient(circle_closest-side,black_72%,transparent)]"
+    />
+  );
+}
+
 export function LandingPage() {
   const { data: user } = useSession();
+  // The live preview costs ~300 KB of gzipped three.js; phones and reduced-motion users get the poster.
+  const livePreview = useMediaQuery(LIVE_PREVIEW_QUERY);
 
   return (
     <main>
@@ -89,9 +106,13 @@ export function LandingPage() {
               aria-hidden="true"
               className="absolute inset-[8%] rounded-full border border-line bg-[radial-gradient(circle_at_50%_40%,#1b2430,transparent_70%)]"
             />
-            <Suspense fallback={null}>
-              <Showcase modelId="myoelectric-hand" />
-            </Suspense>
+            {livePreview ? (
+              <Suspense fallback={<HeroPoster />}>
+                <Showcase modelId="myoelectric-hand" />
+              </Suspense>
+            ) : (
+              <HeroPoster />
+            )}
           </div>
         </div>
       </section>
