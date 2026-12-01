@@ -153,10 +153,6 @@ export class DesignsController {
     const image = await this.designs.getThumbnail(user._id.toString(), id);
     // The URL carries a version query, so the browser may keep it forever.
     response.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
-    const options = { type: image.contentType };
-    // Two constructor overloads (bytes vs stream), so the union has to be narrowed explicitly.
-    return Buffer.isBuffer(image.body)
-      ? new StreamableFile(image.body, options)
-      : new StreamableFile(image.body, options);
+    return new StreamableFile(image.body, { type: image.contentType });
   }
 }

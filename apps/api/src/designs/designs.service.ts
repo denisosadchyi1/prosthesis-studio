@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import {
   findPartIssues,
@@ -17,6 +17,8 @@ type DesignSummaryRecord = Omit<DesignRecord, 'parts'>;
 /** Every query is scoped by owner, so a foreign design is indistinguishable from a missing one. */
 @Injectable()
 export class DesignsService {
+  private readonly logger = new Logger(DesignsService.name);
+
   constructor(
     @InjectModel(Design.name) private readonly designs: Model<Design>,
     private readonly storage: StorageService,
@@ -76,7 +78,9 @@ export class DesignsService {
       .lean<DesignRecord>()
       .exec();
     if (!design) throw this.notFound();
-    if (design.thumbnailKey) await this.storage.delete(design.thumbnailKey);
+    if (design.thumbnailKey) {
+      await this.cleanUpStorage(() => this.storage.delete(design.thumbnailKey as string));
+    }
   }
 
   async setThumbnail(
@@ -108,7 +112,21 @@ export class DesignsService {
 
   async removeAllForOwner(ownerId: string): Promise<void> {
     await this.designs.deleteMany({ ownerId: new Types.ObjectId(ownerId) }).exec();
-    await this.storage.deleteByPrefix(`designs/${ownerId}/`);
+    await this.cleanUpStorage(() => this.storage.deleteByPrefix(`designs/${ownerId}/`));
+  }
+
+  /**
+   * The database is the source of truth: once a record is gone, a storage outage must not turn
+   * the request into an error. Leftover objects are unreachable and only cost space, so log them.
+   */
+  private async cleanUpStorage(operation: () => Promise<void>): Promise<void> {
+    try {
+      await operation();
+    } catch (error) {
+      this.logger.warn(
+        `Storage clean-up failed; orphaned objects may remain: ${(error as Error).message}`,
+      );
+    }
   }
 
   private scope(ownerId: string, id: string) {

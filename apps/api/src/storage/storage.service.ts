@@ -1,7 +1,5 @@
-import type { Readable } from 'node:stream';
-
 export interface StoredObject {
-  body: Buffer | Readable;
+  body: Buffer;
   contentType: string;
 }
 

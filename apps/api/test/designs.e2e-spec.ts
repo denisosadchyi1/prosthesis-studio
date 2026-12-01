@@ -194,6 +194,19 @@ describe('Designs (e2e)', () => {
     expect(ctx.storage.keys().some((key) => key.endsWith(design.id))).toBe(false);
   });
 
+  it('still deletes the design when the storage clean-up fails', async () => {
+    const design = await createDesign(owner);
+    await owner
+      .put(`/api/designs/${design.id}/thumbnail`)
+      .attach('file', PNG_BYTES, { filename: 'thumb.png', contentType: 'image/png' })
+      .expect(204);
+    const failure = jest.spyOn(ctx.storage, 'delete').mockRejectedValueOnce(new Error('S3 down'));
+
+    await owner.delete(`/api/designs/${design.id}`).expect(204);
+    await owner.get(`/api/designs/${design.id}`).expect(404);
+    expect(failure).toHaveBeenCalledTimes(1);
+  });
+
   it('requires a session', async () => {
     await ctx.agent().get('/api/designs').expect(401);
     await ctx.agent().post('/api/designs').send({}).expect(401);
