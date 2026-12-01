@@ -1,6 +1,6 @@
 # Prosthesis Studio
 
-[![CI](https://github.com/denisosadchyi1/prothesis-configurator-app/actions/workflows/ci.yml/badge.svg)](https://github.com/denisosadchyi1/prothesis-configurator-app/actions/workflows/ci.yml)
+[![CI](https://github.com/denisosadchyi1/prosthesis-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/denisosadchyi1/prosthesis-studio/actions/workflows/ci.yml)
 
 A real-time 3D configurator for prostheses. Pick a model, click any part — socket, knee frame,
 pylon, fingertips — and give it a physically based finish: titanium, carbon fiber, silicone, leather,
