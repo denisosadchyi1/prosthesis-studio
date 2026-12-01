@@ -42,7 +42,8 @@ a color only updates uniforms; the shader is recompiled only when the set of map
 
 Every committed change pushes the previous parts onto a bounded history. Dragging the color picker
 fires dozens of updates, so the store records a snapshot on the first preview and commits it once on
-pointer release: one drag is one undo step. The draft (model, parts, design id) persists to
+pointer release: one drag is one undo step. "Unsaved changes" is derived by comparing the parts with
+the last saved snapshot instead of being a flag, so undoing back to the saved state clears it. The draft (model, parts, design id) persists to
 `sessionStorage`, which carries unsaved work through a reload or the sign-in redirect without leaking it
 into other tabs.
 
@@ -61,8 +62,9 @@ missing one (404 rather than 403), so ids cannot be probed. Ids that are not val
 
 ### Thumbnails
 
-The client renders one clean frame (selection glow switched off) and reads it back immediately, which
-works without `preserveDrawingBuffer` and keeps the render loop fast. The square WebP is uploaded to
+The client renders one clean frame (selection glow switched off, camera re-framed on the model's bounding
+box from the current viewing angle) and reads it back immediately, which works without
+`preserveDrawingBuffer` and keeps the render loop fast. The square WebP is uploaded to
 `PUT /api/designs/:id/thumbnail`; the API checks the file signature rather than trusting the declared
 type, stores it behind a `StorageService` port (S3 adapter in production and docker compose, in-memory
 adapter in tests) and serves it with an immutable cache header. The URL carries a version parameter, and
@@ -76,3 +78,18 @@ uploading a new thumbnail does not change `updatedAt`, so the list order reflect
   (123 MB of source maps down to 3.5 MB).
 - Studio lighting is built from light formers rendered once into an environment map, so no HDR is fetched.
 - Contact shadows render a single frame per model instead of every frame.
+- The landing page only loads the live 3D preview on large screens without `prefers-reduced-motion`;
+  phones get a still frame of the same model, and desktops see it while three.js streams in.
+
+## Known limitations
+
+Deliberately out of scope for this project, and what a production version would add:
+
+- **Password reset and email verification** need an email provider; the auth module is structured so a
+  token-based reset flow can be added without touching sessions.
+- **Rate limiting is in-memory**, which is correct for a single API instance. Several instances would
+  share counters through a Redis-backed throttler storage.
+- **Sessions last a fixed seven days** without refresh tokens. Logging out clears the cookie; revoking a
+  stolen token early means changing the password, which bumps the session version.
+- **Thumbnails are proxied through the API** to keep ownership checks in one place. At scale they would
+  be served from a CDN with signed URLs.

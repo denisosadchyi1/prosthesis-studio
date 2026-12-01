@@ -34,7 +34,7 @@ wood. Designs are saved to your account with a thumbnail captured from the viewp
 | API      | NestJS 11, Mongoose 8 / MongoDB, JWT in an httpOnly cookie, @nestjs/throttler, helmet, Swagger (OpenAPI)                                                 |
 | Shared   | `@prosthesis/shared` — catalog ids, zod schemas, DTO types                                                                                               |
 | Storage  | S3-compatible object storage for thumbnails (AWS S3 in production, RustFS locally)                                                                       |
-| Quality  | Vitest, Jest + Supertest + mongodb-memory-server, ESLint (typescript-eslint, react-hooks), Prettier, GitHub Actions                                      |
+| Quality  | Vitest + Testing Library, Jest + Supertest + mongodb-memory-server, Playwright + axe-core, ESLint, Prettier, GitHub Actions                              |
 | Delivery | Multi-stage Docker images (non-root API, nginx for the SPA with CSP and caching), Docker Compose                                                         |
 
 ## Architecture
@@ -81,14 +81,15 @@ pnpm dev                                 # API on :3000, web on http://localhost
 
 ### Scripts
 
-| Command          | What it does                                                   |
-| ---------------- | -------------------------------------------------------------- |
-| `pnpm dev`       | Builds the shared package, then runs API and web in watch mode |
-| `pnpm test`      | Unit tests (shared, web) and API end-to-end tests              |
-| `pnpm lint`      | ESLint across the monorepo                                     |
-| `pnpm typecheck` | TypeScript in every package                                    |
-| `pnpm build`     | Production builds                                              |
-| `pnpm check`     | Everything CI runs, in one go                                  |
+| Command          | What it does                                                                      |
+| ---------------- | --------------------------------------------------------------------------------- |
+| `pnpm dev`       | Builds the shared package, then runs API and web in watch mode                    |
+| `pnpm test`      | Unit and component tests (shared, web) and API tests against an in-memory MongoDB |
+| `pnpm lint`      | ESLint across the monorepo                                                        |
+| `pnpm typecheck` | TypeScript in every package                                                       |
+| `pnpm build`     | Production builds                                                                 |
+| `pnpm test:e2e`  | Playwright + axe against the running `docker compose` stack (desktop and mobile)  |
+| `pnpm check`     | Everything CI runs, in one go                                                     |
 
 ## Project structure
 
@@ -103,7 +104,26 @@ apps/
     scripts/      asset pipeline (GLB tagging + compression, texture conversion)
 packages/
   shared/         catalog ids, zod schemas and DTO types used by both apps
+e2e/              Playwright + axe tests against the docker compose stack
 docs/             architecture notes, asset provenance, screenshots
+```
+
+## Testing
+
+| Layer         | What is covered                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------ |
+| Shared        | The zod contract: normalisation, cross-field rules, parts that do not belong to a model                      |
+| Web           | Configurator store (undo/redo, change tracking), catalog consistency, HTTP client, panels and forms          |
+| API           | Every endpoint end-to-end: sessions and revocation, ownership (404 for foreign ids), thumbnails, rate limits |
+| End-to-end    | Guest draft surviving sign-up, save → reopen → edit → delete, cross-user isolation, profile and sign-out     |
+| Accessibility | axe-core (WCAG 2.1 AA) on every page in the e2e run, on desktop and a Pixel 7 viewport                       |
+
+Run the end-to-end suite locally:
+
+```bash
+AUTH_RATE_LIMIT_PER_MINUTE=1000 docker compose up --build --detach --wait
+pnpm --filter @prosthesis/e2e exec playwright install chromium
+pnpm test:e2e
 ```
 
 ## Security
