@@ -2,7 +2,7 @@ import type { DesignDto } from '@prosthesis/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { MATERIALS } from './catalog/materials';
 import { defaultParts } from './catalog/models';
-import { useConfigurator } from './store';
+import { selectHasChanges, useConfigurator } from './store';
 
 const store = () => useConfigurator.getState();
 
@@ -11,14 +11,14 @@ describe('configurator store', () => {
 
   it('starts from the model defaults', () => {
     expect(store().parts).toEqual(defaultParts('myoelectric-hand'));
-    expect(store().dirty).toBe(false);
+    expect(selectHasChanges(store())).toBe(false);
   });
 
   it('applies the material default color when switching material', () => {
     store().setMaterial('shell', 'wood');
 
     expect(store().parts.shell).toEqual({ material: 'wood', color: MATERIALS.wood.defaultColor });
-    expect(store().dirty).toBe(true);
+    expect(selectHasChanges(store())).toBe(true);
   });
 
   it('undoes and redoes committed changes', () => {
@@ -80,9 +80,9 @@ describe('configurator store', () => {
     expect(store()).toMatchObject({
       modelId: 'transfemoral-leg',
       design: { id: 'd1', name: 'Daily driver' },
-      dirty: false,
       past: [],
     });
+    expect(selectHasChanges(store())).toBe(false);
   });
 
   it('resets to defaults as an undoable step', () => {
@@ -92,5 +92,21 @@ describe('configurator store', () => {
 
     store().undo();
     expect(store().parts.shell?.color).toBe('#ff0000');
+  });
+
+  it('has no changes again after undoing back to the saved state', () => {
+    store().setColor('shell', '#ff0000');
+    expect(selectHasChanges(store())).toBe(true);
+
+    store().undo();
+    expect(selectHasChanges(store())).toBe(false);
+  });
+
+  it('treats the saved parts as the new baseline', () => {
+    store().setColor('shell', '#ff0000');
+    store().markSaved({ id: 'd2', name: 'Red shell', parts: store().parts });
+
+    expect(selectHasChanges(store())).toBe(false);
+    expect(store().design).toEqual({ id: 'd2', name: 'Red shell' });
   });
 });

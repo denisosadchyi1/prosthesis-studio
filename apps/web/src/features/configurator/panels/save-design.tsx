@@ -8,7 +8,7 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 import { MODELS } from '../catalog/models';
 import type { CaptureApi } from '../scene/capture';
-import { useConfigurator } from '../store';
+import { selectHasChanges, useConfigurator } from '../store';
 import { useSession } from '@/features/auth/api';
 import { useSaveDesign } from '@/features/designs/api';
 import { errorMessage } from '@/shared/api/http';
@@ -78,7 +78,7 @@ function SaveForm({
             ? await save.mutateAsync({ id: design.id, data: { name, parts }, thumbnail })
             : await save.mutateAsync({ data: { name, modelId, parts }, thumbnail });
 
-        useConfigurator.getState().markSaved({ id: saved.id, name: saved.name });
+        useConfigurator.getState().markSaved({ id: saved.id, name: saved.name, parts });
         toast.success(mode === 'update' ? 'Changes saved' : `“${saved.name}” saved to My designs`);
         onDone();
         if (mode === 'create') navigate(`/designs/${saved.id}`, { replace: true });
@@ -121,13 +121,13 @@ export function SaveDesign({ captureRef }: { captureRef: RefObject<CaptureApi | 
   const [open, setOpen] = useState(false);
   const { data: user } = useSession();
   const design = useConfigurator((state) => state.design);
-  const dirty = useConfigurator((state) => state.dirty);
+  const hasChanges = useConfigurator(selectHasChanges);
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between text-xs">
         <span className="truncate text-muted">{design ? design.name : 'New design'}</span>
-        {design && !dirty ? (
+        {design && !hasChanges ? (
           <span className="flex items-center gap-1 text-brand">
             <Check className="size-3.5" /> Saved
           </span>
@@ -135,7 +135,7 @@ export function SaveDesign({ captureRef }: { captureRef: RefObject<CaptureApi | 
           <span className="text-faint">{design ? 'Unsaved changes' : 'Not saved yet'}</span>
         )}
       </div>
-      <Button size="lg" onClick={() => setOpen(true)} disabled={Boolean(design) && !dirty}>
+      <Button size="lg" onClick={() => setOpen(true)} disabled={Boolean(design) && !hasChanges}>
         <Save />
         {design ? 'Save changes' : 'Save design'}
       </Button>

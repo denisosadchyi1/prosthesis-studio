@@ -1,4 +1,15 @@
-import type { Camera, Material, Mesh, Scene, WebGLRenderer } from 'three';
+import {
+  Box3,
+  MathUtils,
+  PerspectiveCamera,
+  Vector3,
+  type Camera,
+  type Material,
+  type Mesh,
+  type Object3D,
+  type Scene,
+  type WebGLRenderer,
+} from 'three';
 
 type GlowingMaterial = Material & { emissiveIntensity: number };
 
@@ -13,7 +24,42 @@ export interface CaptureApi {
   screenshot: () => Promise<Blob>;
 }
 
-type CaptureOptions = { square?: number; type: string; quality?: number };
+type CaptureOptions = {
+  square?: number;
+  type: string;
+  quality?: number;
+  /** Re-frames the camera on this object (keeping the viewing angle) for the captured frame only. */
+  fit?: Object3D;
+};
+
+/**
+ * Moves a perspective camera along its current view direction until `object` fills a square
+ * crop of the frame with a small margin. Returns a function that restores the camera.
+ */
+function frameObject(camera: PerspectiveCamera, object: Object3D, margin = 1.12): () => void {
+  const position = camera.position.clone();
+  const quaternion = camera.quaternion.clone();
+
+  const box = new Box3().setFromObject(object);
+  const size = box.getSize(new Vector3());
+  const center = box.getCenter(new Vector3());
+  // A square crop of a portrait canvas is limited by the horizontal field of view.
+  const halfFov = Math.atan(
+    Math.tan(MathUtils.degToRad(camera.fov) / 2) * Math.min(1, camera.aspect),
+  );
+  const extent = (Math.max(size.y, Math.hypot(size.x, size.z)) / 2) * margin;
+  const direction = camera.getWorldDirection(new Vector3());
+
+  camera.position.copy(center).addScaledVector(direction, -extent / Math.tan(halfFov));
+  camera.lookAt(center);
+  camera.updateMatrixWorld();
+
+  return () => {
+    camera.position.copy(position);
+    camera.quaternion.copy(quaternion);
+    camera.updateMatrixWorld();
+  };
+}
 
 /**
  * Renders one clean frame (selection glow switched off) and reads it back. Reading right after
@@ -24,7 +70,7 @@ export function captureFrame(
   gl: WebGLRenderer,
   scene: Scene,
   camera: Camera,
-  { square, type, quality }: CaptureOptions,
+  { square, type, quality, fit }: CaptureOptions,
 ): Promise<Blob> {
   const glowing = new Map<GlowingMaterial, number>();
   scene.traverse((object) => {
@@ -36,7 +82,10 @@ export function captureFrame(
     }
   });
 
+  const restoreCamera =
+    fit && camera instanceof PerspectiveCamera ? frameObject(camera, fit) : undefined;
   gl.render(scene, camera);
+  restoreCamera?.();
   const source = gl.domElement;
   const output = document.createElement('canvas');
   const ctx = output.getContext('2d');

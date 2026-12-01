@@ -5,7 +5,7 @@ import type { Vector3 } from 'three';
 import { MODELS, type ProsthesisDefinition } from '../catalog/models';
 import { useConfigurator } from '../store';
 import { captureFrame, type CaptureApi } from './capture';
-import { ProsthesisModel } from './prosthesis-model';
+import { MODEL_ROOT_NAME, ProsthesisModel } from './prosthesis-model';
 import { Stage } from './stage';
 
 type Controls = { target: Vector3; update: () => void };
@@ -32,7 +32,12 @@ function CaptureBridge({ apiRef }: { apiRef: RefObject<CaptureApi | null> }) {
   useEffect(() => {
     apiRef.current = {
       thumbnail: () =>
-        captureFrame(gl, scene, camera, { square: 512, type: 'image/webp', quality: 0.85 }),
+        captureFrame(gl, scene, camera, {
+          square: 512,
+          type: 'image/webp',
+          quality: 0.85,
+          fit: scene.getObjectByName(MODEL_ROOT_NAME),
+        }),
       screenshot: () => captureFrame(gl, scene, camera, { type: 'image/png' }),
     };
     return () => {
@@ -73,6 +78,7 @@ export function Viewport({ captureRef }: { captureRef: RefObject<CaptureApi | nu
       camera={{ position: definition.cameraPosition, fov: 35, near: 0.05, far: 50 }}
       gl={{ antialias: true, alpha: true }}
       onPointerMissed={() => selectPart(null)}
+      role="img"
       aria-label={`3D view of the ${definition.name.toLowerCase()}`}
     >
       <Suspense fallback={null}>

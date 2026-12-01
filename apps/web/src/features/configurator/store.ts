@@ -22,7 +22,8 @@ interface ConfiguratorState {
   hoveredPart: string | null;
   /** The saved design being edited; `null` for a new, unsaved configuration. */
   design: { id: string; name: string } | null;
-  dirty: boolean;
+  /** Parts as last loaded or saved; the draft has unsaved changes while `parts` differs from it. */
+  savedParts: Parts;
   past: Parts[];
   future: Parts[];
   /** State before an in-progress continuous edit (e.g. dragging the color picker). */
@@ -32,7 +33,7 @@ interface ConfiguratorState {
 interface ConfiguratorActions {
   startNew: (modelId: ProsthesisModelId) => void;
   loadDesign: (design: DesignDto) => void;
-  markSaved: (design: { id: string; name: string }) => void;
+  markSaved: (design: { id: string; name: string; parts: Parts }) => void;
   selectPart: (part: string | null) => void;
   hoverPart: (part: string | null) => void;
   setMaterial: (part: string, material: MaterialId) => void;
@@ -48,14 +49,28 @@ interface ConfiguratorActions {
 
 export type ConfiguratorStore = ConfiguratorState & ConfiguratorActions;
 
+function sameParts(a: Parts, b: Parts): boolean {
+  const keys = Object.keys(a);
+  if (keys.length !== Object.keys(b).length) return false;
+  return keys.every(
+    (key) => a[key]?.material === b[key]?.material && a[key]?.color === b[key]?.color,
+  );
+}
+
+/** Derived rather than stored, so undoing back to the saved state clears it. */
+export function selectHasChanges(state: ConfiguratorState): boolean {
+  return !sameParts(state.parts, state.savedParts);
+}
+
 function freshState(modelId: ProsthesisModelId): ConfiguratorState {
+  const parts = defaultParts(modelId);
   return {
     modelId,
-    parts: defaultParts(modelId),
+    parts,
     selectedPart: null,
     hoveredPart: null,
     design: null,
-    dirty: false,
+    savedParts: parts,
     past: [],
     future: [],
     pendingSnapshot: null,
@@ -70,7 +85,6 @@ function commit(state: ConfiguratorState, next: Parts): Partial<ConfiguratorStat
     past: [...state.past, state.pendingSnapshot ?? state.parts].slice(-HISTORY_LIMIT),
     future: [],
     pendingSnapshot: null,
-    dirty: true,
   };
 }
 
@@ -90,11 +104,12 @@ export const useConfigurator = create<ConfiguratorStore>()(
       loadDesign: (design) =>
         set({
           ...freshState(design.modelId),
-          parts: structuredClone(design.parts),
+          parts: design.parts,
+          savedParts: design.parts,
           design: { id: design.id, name: design.name },
         }),
 
-      markSaved: (design) => set({ design, dirty: false }),
+      markSaved: ({ parts, ...design }) => set({ design, savedParts: parts }),
 
       selectPart: (selectedPart) => set({ selectedPart }),
       hoverPart: (hoveredPart) => set({ hoveredPart }),
@@ -114,7 +129,6 @@ export const useConfigurator = create<ConfiguratorStore>()(
         set((state) => ({
           parts: withPart(state.parts, part, { color }),
           pendingSnapshot: state.pendingSnapshot ?? state.parts,
-          dirty: true,
         })),
 
       commitPreview: () =>
@@ -145,7 +159,6 @@ export const useConfigurator = create<ConfiguratorStore>()(
             past: state.past.slice(0, -1),
             future: [state.parts, ...state.future],
             pendingSnapshot: null,
-            dirty: true,
           };
         }),
 
@@ -158,7 +171,6 @@ export const useConfigurator = create<ConfiguratorStore>()(
             past: [...state.past, state.parts],
             future: rest,
             pendingSnapshot: null,
-            dirty: true,
           };
         }),
 
@@ -167,14 +179,20 @@ export const useConfigurator = create<ConfiguratorStore>()(
     {
       // Keeps the draft across the sign-in redirect and page reloads within the tab.
       name: 'prosthesis-studio-draft',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => sessionStorage),
-      partialize: ({ modelId, parts, design, dirty }) => ({ modelId, parts, design, dirty }),
+      partialize: ({ modelId, parts, design, savedParts }) => ({
+        modelId,
+        parts,
+        design,
+        savedParts,
+      }),
+      // A draft from an older catalog (renamed parts, removed model) is dropped, not half-applied.
       merge: (persisted, current) => {
         const draft = persisted as Partial<ConfiguratorState> | undefined;
-        if (!draft?.modelId || !draft.parts || findPartIssues(draft.modelId, draft.parts).length) {
-          return current;
-        }
+        const valid = (parts: Parts | undefined): parts is Parts =>
+          Boolean(draft?.modelId && parts && !findPartIssues(draft.modelId, parts).length);
+        if (!draft?.modelId || !valid(draft.parts) || !valid(draft.savedParts)) return current;
         return { ...current, ...draft };
       },
     },

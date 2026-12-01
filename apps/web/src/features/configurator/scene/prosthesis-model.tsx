@@ -14,6 +14,9 @@ import {
 import type { ProsthesisDefinition } from '../catalog/models';
 import { applyFinish, applyHighlight, createFinishMaterial, highlightFor } from './finish-material';
 
+/** Lets capture code find the model in the scene graph. */
+export const MODEL_ROOT_NAME = 'prosthesis-model';
+
 interface PartMaterials {
   part: string;
   textured: MeshPhysicalMaterial;
@@ -52,6 +55,7 @@ function hasUsableUvs(geometry: BufferGeometry): boolean {
 function buildModel(scene: Group, definition: ProsthesisDefinition) {
   const model = scene.clone(true);
   const root = new Group();
+  root.name = MODEL_ROOT_NAME;
   root.add(model);
   if (definition.rotation) model.rotation.set(...definition.rotation);
 

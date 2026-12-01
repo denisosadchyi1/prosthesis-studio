@@ -2,14 +2,14 @@ import type { ProsthesisModelId } from '@prosthesis/shared';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { MODEL_LIST } from '../catalog/models';
-import { useConfigurator } from '../store';
+import { selectHasChanges, useConfigurator } from '../store';
 import { cn } from '@/shared/lib/cn';
 import { Button } from '@/shared/ui/button';
 import { Dialog } from '@/shared/ui/dialog';
 
 export function ModelSwitcher() {
   const modelId = useConfigurator((state) => state.modelId);
-  const dirty = useConfigurator((state) => state.dirty);
+  const hasChanges = useConfigurator(selectHasChanges);
   const isSavedDesign = useConfigurator((state) => state.design !== null);
   const navigate = useNavigate();
   const [pending, setPending] = useState<ProsthesisModelId | null>(null);
@@ -21,7 +21,7 @@ export function ModelSwitcher() {
 
   const request = (target: ProsthesisModelId) => {
     if (target === modelId && !isSavedDesign) return;
-    if (dirty) setPending(target);
+    if (hasChanges) setPending(target);
     else open(target);
   };
 
