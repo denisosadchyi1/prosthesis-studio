@@ -1,0 +1,17 @@
+# BuildKit uses this file instead of the root .dockerignore when building apps/api/Dockerfile.
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+**/.DS_Store
+.git
+.github
+docs
+client
+server
+apps/web/src
+apps/web/public
+apps/api/test
