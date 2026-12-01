@@ -1,0 +1,75 @@
+# Full local stack: `docker compose up --build`, then open http://localhost:8080.
+# For development with hot reload run only the dependencies (`docker compose up -d mongo storage`)
+# and `pnpm dev` (see README).
+name: prosthesis-configurator
+
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  storage:
+    # S3-compatible object storage for design thumbnails (RustFS, Apache-2.0).
+    image: rustfs/rustfs:1.0.6
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: prosthesis
+      RUSTFS_SECRET_KEY: prosthesis-local-secret
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - storage-data:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-fs', 'http://127.0.0.1:9000/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      storage:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo:27017/prosthesis
+      # Local-only fallback; set JWT_SECRET in the environment for anything shared.
+      JWT_SECRET: ${JWT_SECRET:-local-only-secret-do-not-use-in-production-0001}
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY: 'true'
+      STORAGE_DRIVER: s3
+      S3_ENDPOINT: http://storage:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: prosthesis-thumbnails
+      S3_ACCESS_KEY_ID: prosthesis
+      S3_SECRET_ACCESS_KEY: prosthesis-local-secret
+      S3_FORCE_PATH_STYLE: 'true'
+      S3_CREATE_BUCKET: 'true'
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '8080:80'
+
+volumes:
+  mongo-data:
+  storage-data:
