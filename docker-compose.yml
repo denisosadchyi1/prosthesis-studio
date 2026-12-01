@@ -59,6 +59,8 @@ services:
       S3_SECRET_ACCESS_KEY: prosthesis-local-secret
       S3_FORCE_PATH_STYLE: 'true'
       S3_CREATE_BUCKET: 'true'
+      # Sign-in/sign-up attempts per client per minute; CI raises it for the e2e suite.
+      AUTH_RATE_LIMIT_PER_MINUTE: ${AUTH_RATE_LIMIT_PER_MINUTE:-10}
 
   web:
     build:
